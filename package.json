@@ -8,7 +8,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "atualizar-aliquotas": "node scripts/atualizar-aliquotas.mjs"
   },
   "dependencies": {
     "@fontsource-variable/fraunces": "^5.1.0",
