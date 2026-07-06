@@ -1,44 +1,38 @@
 # STATE.md — estado atual do projeto
 
-> Snapshot sobrescrito a cada sessão. Histórico em `docs/logs/`. Última atualização: **2026-07-06** (log `2026-07-06-02`).
+> Snapshot sobrescrito a cada sessão. Histórico em `docs/logs/`. Última atualização: **2026-07-06** (log `2026-07-06-03`).
 
 ## O que existe
 
-- **Docs fundadores consolidados** (fusão das duas sessões de fundação — ver log 02):
-  - `CONTEXT.md` — protocolo de sessões + decisões vigentes + bounded contexts.
-  - `PROJECT.md` — visão de produto, escopo do MVP (motor de cálculo + FAQ curado + IA de atualizações com grounding), decisão sem-banco.
-  - `DOMAIN.md` — glossário fiscal, cronograma 2026–2033, regimes diferenciados, invariantes, estado da implementação v0.
-  - `RULES.md` — passo a passo obrigatório, regras de domínio fiscal, protocolo de contexto.
-  - `docs/adr/ADR-0001-arquitetura.md` — hexagonal + DDD + CQRS-lite + sem banco no MVP.
-  - `docs/adr/ADR-0002-stack-typescript.md` — TypeScript de ponta a ponta (FastAPI/Python descartado).
-  - `PRODUCT.md` + `DESIGN.md` (seed) — identidade de produto/visual para a futura UI.
-- **Bounded context `calculo`** implementado (TypeScript strict, hexagonal):
-  - `src/calculo/domain/` — `Dinheiro` (centavos inteiros), `AnoCronograma`, `TipoOperacao`, `CronogramaAno`, `CargaTributaria`, erros nomeados, port `ProvedorDeAliquotas`, serviço `CalculadoraCargaTributaria` (v0 com compensação 2026).
-  - `src/calculo/application/SimularCargaTributaria.ts` — caso de uso.
-  - `src/calculo/infrastructure/RepositorioAliquotasJson.ts` — adapter de `config/tax_rates.json`.
-- **`config/tax_rates.json` v0.2.0** — cronograma 2026–2033, base legal (EC 132/2023, LC 214/2025, LC 227/2026), fontes oficiais, regimes diferenciados documentados (ainda não aplicados pelo motor), flags `estimativa`.
+- **Git inicializado** — commit `de7f1e4` (fundação completa) na branch `main`.
+- **Docs fundadores consolidados**: CONTEXT.md (protocolo + decisões), PROJECT.md (MVP), DOMAIN.md (regras fiscais + invariantes), RULES.md, PRODUCT.md + DESIGN.md (seed), ADRs 0001 (hexagonal/DDD/sem banco), 0002 (TypeScript), 0003 (UI Vite+React, cálculo no navegador).
+- **Bounded context `calculo`** (TypeScript strict, hexagonal):
+  - `domain/` — `Dinheiro` (centavos), VOs, port `ProvedorDeAliquotas`, `CalculadoraCargaTributaria` (v0 com compensação 2026).
+  - `application/SimularCargaTributaria.ts` — caso de uso.
+  - `infrastructure/` — `validacaoCronograma.ts` (anticorrupção pura), `RepositorioAliquotasEmMemoria` (navegador), `RepositorioAliquotasJson` (Node, estende o em-memória).
+- **Bounded context `apresentacao`** (Vite + React 18) — **primeira tela do simulador funcionando**:
+  - `src/apresentacao/` — `App` (cabeçalho com selo de dados, rodapé com disclaimer/fontes), `Simulador` (valor + tipo com recálculo instantâneo), `Resposta` (nível 1: frase + comparação vs sistema atual em petróleo), `LinhaDoTempo` (barras 2026–2033, seleção por radio), `TabelaTributos` (nível 2: detalhe por tributo com explicação didática, notas de compensação e de estimativa).
+  - Config importado estaticamente e validado em runtime (grounding preservado no navegador).
+  - Fontes self-hosted (Fraunces/Source Sans 3/JetBrains Mono via Fontsource); tokens CSS de DESIGN.md.
+- **`config/tax_rates.json` v0.2.0** — cronograma completo, base legal, regimes diferenciados documentados (não aplicados no motor ainda).
 
 ## Como rodar
 
 ```
-npm test        # 11 testes (unitário do domínio + integração com o config real)
+npm run dev     # simulador em http://localhost:5173 (config em .claude/launch.json)
+npm test        # 14 testes
 npm run typecheck
+npm run build   # produção (~52 kB gzip)
 ```
 
-Ambos passando em 2026-07-06. Sem UI ainda; sem git init ainda.
+Tudo passando em 2026-07-06. Verificado no navegador (desktop e 375px, sem overflow; detector do impeccable: zero anti-padrões).
 
 ## Limitações conhecidas (intencionais, v0)
 
-Cálculo "por fora", sem créditos, sem regimes diferenciados, sem Imposto Seletivo, ICMS/ISS modais únicos — detalhado em DOMAIN.md §7. Escalonamento IBS 2029–2032 usa leitura linear (10/20/30/40% do pleno); leitura alternativa (10/30/50/80) documentada, pendente de confirmação na regulamentação final.
-
-## Pendências / dúvidas em aberto
-
-- Popular `config/tax_rates.json` com valores por setor/CNAE (hoje só alíquotas gerais + regimes documentados).
-- Definir se a próxima entrega é refinar o motor (créditos, regimes, "por dentro") ou a primeira tela do simulador.
-- `git init` + primeiro commit.
+Motor: cálculo "por fora", sem créditos, sem regimes diferenciados, sem IS, ICMS/ISS modais — DOMAIN.md §7. UI: sem entrada por XML de NF-e (só valor manual); FAQ e IA de atualizações não iniciados.
 
 ## Próximos passos sugeridos
 
-1. Refinar o motor de cálculo: regimes diferenciados (já documentados no config), créditos, cálculo "por dentro".
-2. Parser de NF-e (XML) como adapter do contexto `calculo` (entrada do MVP segundo PROJECT.md).
-3. Primeira tela do simulador via `/impeccable craft` (PRODUCT.md/DESIGN.md prontos).
+1. Regimes diferenciados no motor (cesta básica, 60%, 30%) — dados já no config; adicionar dimensão "categoria do item" ao caso de uso.
+2. Parser de NF-e (XML) como adapter de entrada (PROJECT.md §MVP-1).
+3. Polir a tela com `/impeccable critique` / `polish` e publicar (hospedagem estática).
