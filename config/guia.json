@@ -1,0 +1,195 @@
+{
+  "_meta": {
+    "descricao": "Conteúdo curado do Guia da Reforma Tributária. Revisado por humano, versionado no Git — nunca gerado por IA em runtime (PROJECT.md §MVP-2). Fonte conceitual: DOMAIN.md; base legal citada por item.",
+    "versao": "0.1.0",
+    "atualizadoEm": "2026-07-06",
+    "baseLegal": ["EC 132/2023", "LC 214/2025", "LC 227/2026"]
+  },
+  "topicos": [
+    {
+      "id": "iva-dual",
+      "titulo": "IVA Dual: CBS e IBS no lugar de cinco tributos",
+      "categoria": "fundamentos",
+      "resumo": "O Brasil adota o modelo de IVA (imposto sobre valor agregado) usado na maior parte do mundo, com dois tributos gêmeos: a CBS, federal, e o IBS, de estados e municípios. Juntos, a alíquota de referência estimada é de ~26,5%.",
+      "antes": "Cinco tributos sobre o consumo (PIS, Cofins, IPI, ICMS e ISS), cada um com regras próprias, variando por estado e município — e cobrança de imposto sobre imposto (efeito cascata).",
+      "depois": "Dois tributos com a mesma base e regras nacionais: CBS (federal, referência estimada de 8,8%) e IBS (estadual + municipal, referência estimada de 17,7%), mais o Imposto Seletivo para itens específicos.",
+      "baseLegal": [
+        { "rotulo": "EC 132/2023", "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm" },
+        { "rotulo": "LC 214/2025", "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" }
+      ]
+    },
+    {
+      "id": "cronograma",
+      "titulo": "Cronograma: a troca acontece aos poucos, de 2026 a 2033",
+      "categoria": "cronograma",
+      "resumo": "Nada muda de uma vez. Os sistemas antigo e novo convivem por anos, com o novo entrando aos poucos e o antigo saindo na mesma medida.",
+      "antes": "Todo o consumo tributado por PIS, Cofins, IPI, ICMS e ISS.",
+      "depois": "A partir de 2033, todo o consumo tributado apenas por CBS + IBS (e Imposto Seletivo nos itens específicos).",
+      "linhaDoTempo": [
+        { "periodo": "2026", "texto": "Ano-teste: CBS de 0,9% + IBS de 0,1%, compensáveis com PIS/Cofins — sem custo real a mais. O sistema antigo segue valendo." },
+        { "periodo": "2027", "texto": "PIS e Cofins são extintos; a CBS assume a alíquota cheia. IPI zerado (exceto Zona Franca de Manaus) e Imposto Seletivo instituído." },
+        { "periodo": "2028", "texto": "Igual a 2027 — período de avaliação da arrecadação. IBS segue simbólico em 0,1%." },
+        { "periodo": "2029–2032", "texto": "ICMS e ISS encolhem 10% ao ano (90% → 60% da alíquota original) e o IBS cresce na mesma medida." },
+        { "periodo": "2033", "texto": "Sistema pleno: ICMS e ISS extintos; só CBS + IBS." }
+      ],
+      "linkSimulador": true,
+      "baseLegal": [
+        { "rotulo": "EC 132/2023, art. 125–133 (ADCT)", "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm" }
+      ]
+    },
+    {
+      "id": "nao-cumulatividade",
+      "titulo": "Crédito amplo: o fim do imposto em cascata",
+      "categoria": "fundamentos",
+      "resumo": "No sistema novo, o tributo pago em cada etapa da cadeia vira crédito para a etapa seguinte — o imposto incide só sobre o valor que cada empresa agrega.",
+      "antes": "Créditos restritos e cheios de exceções: parte do tributo pago nas compras não podia ser recuperada e virava custo embutido no preço (cascata).",
+      "depois": "Não cumulatividade plena: crédito financeiro amplo sobre praticamente tudo o que a empresa compra para operar, ao longo de toda a cadeia.",
+      "baseLegal": [
+        { "rotulo": "LC 214/2025", "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" }
+      ]
+    },
+    {
+      "id": "imposto-seletivo",
+      "titulo": "Imposto Seletivo: a sobretaxa dos itens que fazem mal",
+      "categoria": "fundamentos",
+      "resumo": "Um tributo extra, apelidado de \"imposto do pecado\", sobre produtos prejudiciais à saúde ou ao meio ambiente — como cigarros, bebidas açucaradas e combustíveis fósseis. Vale a partir de 2027 e não entra na alíquota de referência do IVA.",
+      "antes": "O desincentivo a esses produtos vinha principalmente de alíquotas maiores de IPI e ICMS, sem critério uniforme.",
+      "depois": "Sobretaxa federal específica por item, somada à CBS/IBS normais, com alíquotas próprias definidas em lei.",
+      "baseLegal": [
+        { "rotulo": "EC 132/2023, art. 153, VIII", "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm" },
+        { "rotulo": "LC 214/2025", "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" }
+      ]
+    },
+    {
+      "id": "cesta-e-cashback",
+      "titulo": "Cesta básica zerada e cashback para baixa renda",
+      "categoria": "consumidor",
+      "resumo": "Os itens da cesta básica nacional têm alíquota zero, e famílias de baixa renda recebem de volta parte do tributo pago — o cashback tributário.",
+      "antes": "Desonerações variavam por estado e produto, sem devolução direta ao consumidor.",
+      "depois": "Cesta básica nacional com alíquota zero (Anexo I da LC 214/2025). Cashback de CBS/IBS para famílias do CadÚnico com renda per capita de até meio salário mínimo.",
+      "baseLegal": [
+        { "rotulo": "LC 214/2025, Anexo I", "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" }
+      ]
+    },
+    {
+      "id": "regimes-diferenciados",
+      "titulo": "Alíquotas reduzidas: 60% e 30% de desconto para setores específicos",
+      "categoria": "consumidor",
+      "resumo": "Nem tudo paga a alíquota cheia: saúde, educação e outros setores têm redução de 60%; profissionais liberais regulamentados, de 30%. O enquadramento depende do código do produto (NCM) ou do serviço.",
+      "antes": "Benefícios fiscais espalhados por dezenas de leis estaduais e municipais, difíceis de comparar.",
+      "depois": "Reduções nacionais e uniformes: 60% para setores como saúde e educação; 30% para profissões regulamentadas (advogados, engenheiros, contadores etc.); produtor rural pequeno isento sem quebrar a cadeia de créditos.",
+      "baseLegal": [
+        { "rotulo": "LC 214/2025 (anexos por setor)", "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" }
+      ]
+    },
+    {
+      "id": "split-payment",
+      "titulo": "Split payment: o tributo sai na hora do pagamento",
+      "categoria": "empresas",
+      "resumo": "Em vez de a empresa receber o valor cheio e recolher o tributo no mês seguinte, o sistema de pagamento (Pix, cartão, boleto) separa a parte do imposto no ato.",
+      "antes": "A empresa recebia o valor total da venda e recolhia os tributos depois — usando esse dinheiro como capital de giro temporário.",
+      "depois": "O tributo é retido no momento da transação e vai direto ao fisco. Reduz sonegação, mas exige replanejamento de caixa das empresas.",
+      "baseLegal": [
+        { "rotulo": "LC 214/2025", "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" }
+      ]
+    },
+    {
+      "id": "simples-nacional",
+      "titulo": "Simples Nacional e MEI: o regime continua, com uma escolha a fazer",
+      "categoria": "empresas",
+      "resumo": "Quem está no Simples ou é MEI não é obrigado a migrar para o sistema novo — mas ganhou uma decisão estratégica sobre créditos.",
+      "antes": "Regime favorecido único, sem interação com créditos de IVA.",
+      "depois": "O regime favorecido continua. A empresa pôde optar (prazo: setembro/2026) entre permanecer integralmente no Simples ou recolher CBS/IBS \"por fora\" a partir de 2027 — o que gera créditos cheios para seus clientes empresariais.",
+      "baseLegal": [
+        { "rotulo": "LC 214/2025", "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "id": "carga-aumenta",
+      "pergunta": "A carga tributária total vai aumentar?",
+      "resposta": "A reforma foi desenhada para manter a arrecadação total (neutralidade): a alíquota de referência estimada em ~26,5% recompõe o que os cinco tributos antigos já arrecadavam. Na prática, o efeito varia por setor — quem hoje paga pouco ISS tende a pagar mais; quem sofre cascata de ICMS tende a pagar menos. Use o simulador para o seu caso.",
+      "fonte": "EC 132/2023; estimativas do Ministério da Fazenda"
+    },
+    {
+      "id": "quando-comeca",
+      "pergunta": "Quando a reforma começa a valer de verdade?",
+      "resposta": "Já começou: 2026 é o ano-teste (0,9% de CBS + 0,1% de IBS, compensáveis — sem custo real a mais). A primeira mudança de peso é em 2027, quando PIS e Cofins acabam e a CBS entra cheia. O sistema fica 100% novo em 2033.",
+      "fonte": "EC 132/2023, cronograma do ADCT"
+    },
+    {
+      "id": "preco-2026",
+      "pergunta": "Os preços mudam já em 2026 por causa da reforma?",
+      "resposta": "Não por causa dos novos tributos: o 1% de teste de 2026 é compensável com PIS/Cofins, ou seja, não representa custo adicional real para as empresas. É um ano de adaptação de sistemas e notas fiscais.",
+      "fonte": "EC 132/2023; DOMAIN.md §4 (invariante do ano-teste)"
+    },
+    {
+      "id": "icms-estado",
+      "pergunta": "O que acontece com o ICMS do meu estado?",
+      "resposta": "Ele encolhe gradualmente: vale 90% da alíquota em 2029, 80% em 2030, 70% em 2031, 60% em 2032 — e deixa de existir em 2033, substituído pelo IBS. O mesmo vale para o ISS municipal.",
+      "fonte": "EC 132/2023, transição 2029–2032"
+    },
+    {
+      "id": "mei-simples",
+      "pergunta": "Sou MEI ou do Simples — muda alguma coisa para mim?",
+      "resposta": "O regime favorecido continua existindo. A novidade é a opção (prazo era setembro/2026) de recolher CBS/IBS por fora do Simples a partir de 2027, o que gera créditos cheios para seus clientes empresa — vantajoso principalmente para quem vende para outras empresas (B2B).",
+      "fonte": "LC 214/2025"
+    },
+    {
+      "id": "cashback",
+      "pergunta": "O que é o cashback tributário e quem tem direito?",
+      "resposta": "É a devolução de parte da CBS/IBS paga por famílias inscritas no CadÚnico com renda per capita de até meio salário mínimo. A devolução é feita de forma automática nas contas de luz, gás e telecomunicações e em compras identificadas pelo CPF, conforme a regulamentação.",
+      "fonte": "LC 214/2025"
+    },
+    {
+      "id": "servicos-pagam-mais",
+      "pergunta": "Serviços vão pagar mais imposto?",
+      "resposta": "Em geral, a alíquota nominal sobre serviços sobe (hoje o ISS fica entre 2% e 5%; a referência do IVA é ~26,5%). Mas o efeito real depende dos créditos que o prestador passa a aproveitar, das reduções (30% para profissões regulamentadas, 60% para saúde/educação) e do perfil dos clientes. É o caso clássico para simular antes de concluir.",
+      "fonte": "LC 214/2025; estimativas de referência"
+    },
+    {
+      "id": "onde-acompanhar",
+      "pergunta": "Onde acompanho as novidades oficiais da reforma?",
+      "resposta": "Nas fontes oficiais: o portal da reforma do Ministério da Fazenda, a página da Receita Federal sobre a reforma do consumo e a tramitação no Congresso. A seção \"Documentos e movimentações oficiais\" desta página busca as movimentações mais recentes automaticamente na API pública da Câmara dos Deputados.",
+      "fonte": "gov.br/fazenda · gov.br/receitafederal · dadosabertos.camara.leg.br"
+    }
+  ],
+  "documentosOficiais": [
+    {
+      "rotulo": "EC 132/2023",
+      "titulo": "Emenda Constitucional 132, de 20/12/2023",
+      "descricao": "O texto constitucional da reforma: cria CBS, IBS e Imposto Seletivo e define o cronograma de transição.",
+      "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm",
+      "fonte": "Planalto"
+    },
+    {
+      "rotulo": "LC 214/2025",
+      "titulo": "Lei Complementar 214, de 16/01/2025",
+      "descricao": "A regulamentação geral: regras de CBS/IBS/IS, cesta básica (Anexo I), reduções de 60%/30%, cashback e split payment.",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm",
+      "fonte": "Planalto"
+    },
+    {
+      "rotulo": "LC 227/2026",
+      "titulo": "Lei Complementar 227/2026",
+      "descricao": "Regulamentação complementar da reforma (Comitê Gestor do IBS e ajustes).",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp227.htm",
+      "fonte": "Planalto"
+    },
+    {
+      "rotulo": "Portal da reforma",
+      "titulo": "Reforma Tributária — Ministério da Fazenda",
+      "descricao": "Página oficial com notas técnicas, perguntas e respostas e material de referência do governo.",
+      "url": "https://www.gov.br/fazenda/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria",
+      "fonte": "gov.br/fazenda"
+    },
+    {
+      "rotulo": "Receita Federal",
+      "titulo": "Reforma do consumo — Receita Federal",
+      "descricao": "Orientações operacionais, layouts de documentos fiscais e cronogramas de adaptação.",
+      "url": "https://www.gov.br/receitafederal/pt-br/assuntos/reforma-tributaria",
+      "fonte": "gov.br/receitafederal"
+    }
+  ]
+}

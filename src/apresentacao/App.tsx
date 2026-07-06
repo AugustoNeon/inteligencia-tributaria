@@ -1,32 +1,61 @@
+import { useEffect, useState } from 'react';
+
 import { METADADOS_CONFIG } from './simulacao';
-import { Simulador } from './componentes/Simulador';
+import { PaginaGuia } from './paginas/PaginaGuia';
+import { PaginaSimulador } from './paginas/PaginaSimulador';
+
+type Pagina = 'simulador' | 'guia';
+
+function paginaDoHash(hash: string): Pagina {
+  return hash.startsWith('#/guia') ? 'guia' : 'simulador';
+}
+
+function usePagina(): Pagina {
+  const [pagina, setPagina] = useState<Pagina>(() => paginaDoHash(window.location.hash));
+  useEffect(() => {
+    const aoMudar = () => setPagina(paginaDoHash(window.location.hash));
+    window.addEventListener('hashchange', aoMudar);
+    return () => window.removeEventListener('hashchange', aoMudar);
+  }, []);
+  return pagina;
+}
+
+const TITULOS: Record<Pagina, string> = {
+  simulador: 'Inteligência Tributária — simulador da reforma',
+  guia: 'Guia da reforma tributária — Inteligência Tributária',
+};
 
 export function App() {
+  const pagina = usePagina();
+
+  useEffect(() => {
+    document.title = TITULOS[pagina];
+    window.scrollTo(0, 0);
+  }, [pagina]);
+
   return (
     <>
       <header className="cabecalho">
         <span className="cabecalho__marca">Inteligência Tributária</span>
+        <nav className="cabecalho__nav" aria-label="Páginas">
+          <a href="#/" aria-current={pagina === 'simulador' ? 'page' : undefined}>
+            Simulador
+          </a>
+          <a href="#/guia" aria-current={pagina === 'guia' ? 'page' : undefined}>
+            Guia da reforma
+          </a>
+        </nav>
         <span className="cabecalho__dados">
           Dados de {formatarData(METADADOS_CONFIG.atualizadoEm)} · {METADADOS_CONFIG.baseLegal.join(' · ')}
         </span>
       </header>
 
-      <main className="conteudo">
-        <section className="abertura">
-          <h1 className="abertura__titulo">O que a reforma tributária muda para você?</h1>
-          <p className="abertura__descricao">
-            Informe o valor de uma venda e veja quanto ela paga de tributo em cada ano da transição
-            (2026–2033) — com cada número explicado em linguagem simples, sem juridiquês.
-          </p>
-        </section>
-
-        <Simulador />
-      </main>
+      <main className="conteudo">{pagina === 'guia' ? <PaginaGuia /> : <PaginaSimulador />}</main>
 
       <footer className="rodape">
         <div className="rodape__conteudo">
           <p className="rodape__aviso">
-            Esta simulação é educativa e não substitui a orientação de um contador ou advogado
+            Este conteúdo é educativo e não substitui a orientação de um contador ou advogado
             tributarista. Alíquotas marcadas como estimativa ainda dependem de resolução do Senado
             Federal e do CGIBS.
           </p>

@@ -1,6 +1,6 @@
 # STATE.md — estado atual do projeto
 
-> Snapshot sobrescrito a cada sessão. Histórico em `docs/logs/`. Última atualização: **2026-07-06** (log `2026-07-06-03`).
+> Snapshot sobrescrito a cada sessão. Histórico em `docs/logs/`. Última atualização: **2026-07-06** (log `2026-07-06-04`).
 
 ## O que existe
 
@@ -15,24 +15,28 @@
   - Config importado estaticamente e validado em runtime (grounding preservado no navegador).
   - Fontes self-hosted (Fraunces/Source Sans 3/JetBrains Mono via Fontsource); tokens CSS de DESIGN.md.
 - **`config/tax_rates.json` v0.2.0** — cronograma completo, base legal, regimes diferenciados documentados (não aplicados no motor ainda).
+- **Bounded context `conteudo`** — guia e FAQ curados em `config/guia.json` (8 tópicos com antes/depois + linha do tempo, 8 FAQs, 5 marcos legais, tudo com fonte) + tipos/busca em `src/conteudo/`.
+- **Bounded context `atualizacoes`** (hexagonal) — port `FonteDeAtualizacoes`, adapter da API de Dados Abertos da Câmara (anticorrupção + erros nomeados), filtro puro por tipo/busca. (ADR-0004)
+- **Página "Guia da reforma"** (`#/guia`, hash routing) — busca e filtros por categoria, tópicos com "Como é hoje × como fica" e "Como muda ano a ano", documentos oficiais (curados + feed vivo da Câmara com cache de 30 min e fallback em erro), FAQ, e **espaço reservado da IA** (MVP-3, sem funcionalidade — mock desabilitado).
 
 ## Como rodar
 
 ```
-npm run dev     # simulador em http://localhost:5173 (config em .claude/launch.json)
-npm test        # 14 testes
+npm run dev     # http://localhost:5173 — simulador em #/ e guia em #/guia
+npm test        # 21 testes
 npm run typecheck
-npm run build   # produção (~52 kB gzip)
+npm run build   # produção (~59 kB gzip)
 ```
 
-Tudo passando em 2026-07-06. Verificado no navegador (desktop e 375px, sem overflow; detector do impeccable: zero anti-padrões).
+Tudo passando em 2026-07-06. Verificado no navegador (desktop e 375px, sem overflow; detector do impeccable: zero anti-padrões nas duas páginas).
 
 ## Limitações conhecidas (intencionais, v0)
 
-Motor: cálculo "por fora", sem créditos, sem regimes diferenciados, sem IS, ICMS/ISS modais — DOMAIN.md §7. UI: sem entrada por XML de NF-e (só valor manual); FAQ e IA de atualizações não iniciados.
+Motor: cálculo "por fora", sem créditos, sem regimes diferenciados, sem IS, ICMS/ISS modais — DOMAIN.md §7. UI: sem entrada por XML de NF-e (só valor manual). IA de perguntas: **apenas espaço reservado** (MVP-3). ⚠️ O feed da Câmara não pôde ser validado ponta a ponta nesta máquina (proxy corporativo bloqueia o domínio com 403/TLS interceptado); o caminho de erro/fallback foi validado ao vivo e o adapter tem testes com fixture — **validar numa rede aberta**.
 
 ## Próximos passos sugeridos
 
-1. Regimes diferenciados no motor (cesta básica, 60%, 30%) — dados já no config; adicionar dimensão "categoria do item" ao caso de uso.
-2. Parser de NF-e (XML) como adapter de entrada (PROJECT.md §MVP-1).
-3. Polir a tela com `/impeccable critique` / `polish` e publicar (hospedagem estática).
+1. Validar o feed da Câmara numa rede sem proxy corporativo.
+2. Regimes diferenciados no motor (cesta básica, 60%, 30%) — dados já no config; adicionar dimensão "categoria do item" ao caso de uso.
+3. Parser de NF-e (XML) como adapter de entrada (PROJECT.md §MVP-1).
+4. `/impeccable critique` nas duas páginas e publicar (hospedagem estática).
