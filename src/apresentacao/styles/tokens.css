@@ -27,4 +27,7 @@
   /* Raio */
   --raio-sm: 4px;
   --raio-md: 8px;
+
+  /* Layout */
+  --largura-pagina: 96rem;
 }

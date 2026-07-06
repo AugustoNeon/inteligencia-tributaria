@@ -80,7 +80,7 @@ export function MovimentacoesOficiais() {
   const itensFiltrados = estado.status === 'ok' ? filtrarAtualizacoes(estado.itens, { tipo }) : [];
 
   return (
-    <section className="guia-secao" aria-labelledby="titulo-documentos">
+    <section className="guia-secao" id="documentos" aria-labelledby="titulo-documentos">
       <h2 id="titulo-documentos" className="guia-secao__titulo">
         Documentos e movimentações oficiais
       </h2>

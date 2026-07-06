@@ -7,7 +7,7 @@ interface Props {
 
 export function PerguntasFrequentes({ perguntas, filtrando }: Props) {
   return (
-    <section className="guia-secao" aria-labelledby="titulo-faq">
+    <section className="guia-secao" id="faq" aria-labelledby="titulo-faq">
       <h2 id="titulo-faq" className="guia-secao__titulo">
         Perguntas frequentes
       </h2>

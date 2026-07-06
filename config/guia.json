@@ -1,7 +1,7 @@
 {
   "_meta": {
-    "descricao": "Conteúdo curado do Guia da Reforma Tributária. Revisado por humano, versionado no Git — nunca gerado por IA em runtime (PROJECT.md §MVP-2). Fonte conceitual: DOMAIN.md; base legal citada por item.",
-    "versao": "0.1.0",
+    "descricao": "Conteúdo curado do Guia da Reforma Tributária. Revisado por humano, versionado no Git — nunca gerado por IA em runtime (PROJECT.md §MVP-2). Fonte conceitual: DOMAIN.md; base legal citada por item. Citações com sintese=false pretendem reproduzir o texto oficial; sempre conferir no link (o texto vigente é o do Planalto).",
+    "versao": "0.2.0",
     "atualizadoEm": "2026-07-06",
     "baseLegal": ["EC 132/2023", "LC 214/2025", "LC 227/2026"]
   },
@@ -11,8 +11,18 @@
       "titulo": "IVA Dual: CBS e IBS no lugar de cinco tributos",
       "categoria": "fundamentos",
       "resumo": "O Brasil adota o modelo de IVA (imposto sobre valor agregado) usado na maior parte do mundo, com dois tributos gêmeos: a CBS, federal, e o IBS, de estados e municípios. Juntos, a alíquota de referência estimada é de ~26,5%.",
+      "detalhes": [
+        "Num IVA, o imposto incide sobre o valor que cada elo da cadeia agrega — e não sobre o faturamento inteiro a cada venda. O Brasil optou por um modelo \"dual\" para preservar o pacto federativo: a CBS (Contribuição sobre Bens e Serviços) fica com a União e substitui PIS e Cofins; o IBS (Imposto sobre Bens e Serviços) pertence a estados e municípios e substitui ICMS e ISS. Os dois têm a mesma base de cálculo, as mesmas hipóteses de incidência e as mesmas exceções — o que acaba com a guerra de interpretações entre fiscos.",
+        "As alíquotas de referência serão fixadas por resolução do Senado Federal para manter a arrecadação total (princípio da neutralidade). As estimativas oficiais giram em torno de 8,8% para a CBS e 17,7% para o IBS — cerca de 26,5% somados, com projeções de mercado chegando a ~28%. Cada estado e município poderá ajustar a própria alíquota de IBS para cima ou para baixo, mas com regras nacionais uniformes.",
+        "A administração também muda: a CBS fica com a Receita Federal, e o IBS será gerido por um Comitê Gestor (CGIBS) formado por representantes de estados e municípios — uma instituição nova, criada justamente para dar tratamento único ao imposto em todo o território."
+      ],
       "antes": "Cinco tributos sobre o consumo (PIS, Cofins, IPI, ICMS e ISS), cada um com regras próprias, variando por estado e município — e cobrança de imposto sobre imposto (efeito cascata).",
       "depois": "Dois tributos com a mesma base e regras nacionais: CBS (federal, referência estimada de 8,8%) e IBS (estadual + municipal, referência estimada de 17,7%), mais o Imposto Seletivo para itens específicos.",
+      "naLetraDaLei": {
+        "referencia": "Constituição Federal, art. 156-A (incluído pela EC 132/2023)",
+        "citacao": "Lei complementar instituirá imposto sobre bens e serviços de competência compartilhada entre Estados, Distrito Federal e Municípios.",
+        "sintese": false
+      },
       "baseLegal": [
         { "rotulo": "EC 132/2023", "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm" },
         { "rotulo": "LC 214/2025", "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" }
@@ -23,18 +33,21 @@
       "titulo": "Cronograma: a troca acontece aos poucos, de 2026 a 2033",
       "categoria": "cronograma",
       "resumo": "Nada muda de uma vez. Os sistemas antigo e novo convivem por anos, com o novo entrando aos poucos e o antigo saindo na mesma medida.",
+      "detalhes": [
+        "A transição longa é deliberada: dá tempo para empresas adaptarem sistemas, para o fisco calibrar alíquotas com base na arrecadação real e para os entes federativos se ajustarem à nova partilha. O custo é a \"dupla conformidade\": entre 2026 e 2032, as empresas convivem com os dois sistemas ao mesmo tempo — apurando tributos antigos e novos em paralelo.",
+        "Há duas transições sobrepostas e independentes. A do contribuinte (2026–2033) é a que muda quanto se paga, descrita ano a ano na seção abaixo. A federativa (2029–2078) muda apenas como a receita do IBS é repartida entre estados e municípios — da origem (onde se produz) para o destino (onde se consome) — em cerca de cinquenta anos, sem alterar a carga de quem paga."
+      ],
       "antes": "Todo o consumo tributado por PIS, Cofins, IPI, ICMS e ISS.",
       "depois": "A partir de 2033, todo o consumo tributado apenas por CBS + IBS (e Imposto Seletivo nos itens específicos).",
-      "linhaDoTempo": [
-        { "periodo": "2026", "texto": "Ano-teste: CBS de 0,9% + IBS de 0,1%, compensáveis com PIS/Cofins — sem custo real a mais. O sistema antigo segue valendo." },
-        { "periodo": "2027", "texto": "PIS e Cofins são extintos; a CBS assume a alíquota cheia. IPI zerado (exceto Zona Franca de Manaus) e Imposto Seletivo instituído." },
-        { "periodo": "2028", "texto": "Igual a 2027 — período de avaliação da arrecadação. IBS segue simbólico em 0,1%." },
-        { "periodo": "2029–2032", "texto": "ICMS e ISS encolhem 10% ao ano (90% → 60% da alíquota original) e o IBS cresce na mesma medida." },
-        { "periodo": "2033", "texto": "Sistema pleno: ICMS e ISS extintos; só CBS + IBS." }
-      ],
+      "naLetraDaLei": {
+        "referencia": "ADCT, arts. 125 a 133 (incluídos pela EC 132/2023)",
+        "citacao": "Os artigos fixam o calendário da transição: cobrança-teste de IBS e CBS em 2026, extinção de PIS/Cofins com a CBS plena em 2027, e redução de ICMS/ISS em proporções anuais entre 2029 e 2032, até a extinção completa em 2033.",
+        "sintese": true
+      },
+      "linkAnoAAno": true,
       "linkSimulador": true,
       "baseLegal": [
-        { "rotulo": "EC 132/2023, art. 125–133 (ADCT)", "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm" }
+        { "rotulo": "EC 132/2023 (ADCT, arts. 125–133)", "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm" }
       ]
     },
     {
@@ -42,9 +55,20 @@
       "titulo": "Crédito amplo: o fim do imposto em cascata",
       "categoria": "fundamentos",
       "resumo": "No sistema novo, o tributo pago em cada etapa da cadeia vira crédito para a etapa seguinte — o imposto incide só sobre o valor que cada empresa agrega.",
+      "detalhes": [
+        "Hoje, boa parte do tributo pago nas compras de uma empresa não gera crédito: o regime é de \"crédito físico\" (só o que se incorpora fisicamente ao produto) ou cheio de vedações. Esse resíduo vira custo, embute-se no preço e é tributado de novo na etapa seguinte — a cascata. O sistema novo adota o \"crédito financeiro\" amplo: praticamente tudo o que a empresa adquire para a atividade (insumos, energia, frete, serviços, ativos) gera crédito integral e imediato.",
+        "As exceções principais são bens e serviços de uso e consumo pessoal (que não são custo da atividade) e aquisições de quem não recolhe o imposto por dentro do regime regular. Na prática, cadeias produtivas longas — indústria, agronegócio, varejo — tendem a sentir a maior queda de carga efetiva, enquanto atividades com poucas compras tributadas (serviços intensivos em folha de pagamento) aproveitam menos créditos.",
+        "Outra mudança estrutural: exportações ficam integralmente desoneradas (crédito mantido e ressarcido) e investimentos deixam de carregar resíduo tributário — os dois maiores defeitos apontados no sistema atual por décadas."
+      ],
       "antes": "Créditos restritos e cheios de exceções: parte do tributo pago nas compras não podia ser recuperada e virava custo embutido no preço (cascata).",
       "depois": "Não cumulatividade plena: crédito financeiro amplo sobre praticamente tudo o que a empresa compra para operar, ao longo de toda a cadeia.",
+      "naLetraDaLei": {
+        "referencia": "Constituição Federal, art. 156-A, §1º, VIII (incluído pela EC 132/2023)",
+        "citacao": "O IBS será não cumulativo: o imposto devido pelo contribuinte é compensado com o montante cobrado sobre todas as operações nas quais seja adquirente, ressalvadas as exceções constitucionais, como bens de uso e consumo pessoal.",
+        "sintese": true
+      },
       "baseLegal": [
+        { "rotulo": "EC 132/2023", "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm" },
         { "rotulo": "LC 214/2025", "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" }
       ]
     },
@@ -52,11 +76,20 @@
       "id": "imposto-seletivo",
       "titulo": "Imposto Seletivo: a sobretaxa dos itens que fazem mal",
       "categoria": "fundamentos",
-      "resumo": "Um tributo extra, apelidado de \"imposto do pecado\", sobre produtos prejudiciais à saúde ou ao meio ambiente — como cigarros, bebidas açucaradas e combustíveis fósseis. Vale a partir de 2027 e não entra na alíquota de referência do IVA.",
+      "resumo": "Um tributo extra, apelidado de \"imposto do pecado\", sobre produtos prejudiciais à saúde ou ao meio ambiente. Vale a partir de 2027 e não entra na alíquota de referência do IVA.",
+      "detalhes": [
+        "O Imposto Seletivo (IS) tem finalidade extrafiscal: não existe para arrecadar, e sim para desestimular o consumo de certos bens. A LC 214/2025 alcança, entre outros, produtos fumígenos, bebidas alcoólicas, bebidas açucaradas, veículos, embarcações e aeronaves, bens minerais extraídos e concursos de prognósticos — as alíquotas específicas ainda dependem de lei ordinária.",
+        "Diferentemente da CBS e do IBS, o IS é monofásico: incide uma única vez na cadeia (na produção, extração ou importação), não gera crédito e compõe a base de cálculo do IBS e da CBS. Ele substitui parcialmente o papel que o IPI cumpria — e é por isso que o IPI é zerado em 2027, permanecendo apenas como instrumento de proteção da Zona Franca de Manaus."
+      ],
       "antes": "O desincentivo a esses produtos vinha principalmente de alíquotas maiores de IPI e ICMS, sem critério uniforme.",
       "depois": "Sobretaxa federal específica por item, somada à CBS/IBS normais, com alíquotas próprias definidas em lei.",
+      "naLetraDaLei": {
+        "referencia": "Constituição Federal, art. 153, VIII (incluído pela EC 132/2023)",
+        "citacao": "Compete à União instituir impostos sobre: [...] VIII – produção, extração, comercialização ou importação de bens e serviços prejudiciais à saúde ou ao meio ambiente, nos termos de lei complementar.",
+        "sintese": false
+      },
       "baseLegal": [
-        { "rotulo": "EC 132/2023, art. 153, VIII", "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm" },
+        { "rotulo": "EC 132/2023 (art. 153, VIII)", "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm" },
         { "rotulo": "LC 214/2025", "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" }
       ]
     },
@@ -65,9 +98,20 @@
       "titulo": "Cesta básica zerada e cashback para baixa renda",
       "categoria": "consumidor",
       "resumo": "Os itens da cesta básica nacional têm alíquota zero, e famílias de baixa renda recebem de volta parte do tributo pago — o cashback tributário.",
+      "detalhes": [
+        "A Cesta Básica Nacional de Alimentos, criada pela própria emenda constitucional, tem alíquota zero de CBS e IBS e composição única para o país inteiro (Anexo I da LC 214/2025) — hoje, a desoneração da cesta varia estado a estado, conforme o ICMS local. Arroz, feijão, leite, pães, carnes, frutas e hortaliças estão entre os itens contemplados; a lista exata é a do anexo.",
+        "O cashback é a devolução personalizada de tributo: famílias inscritas no CadÚnico com renda per capita de até meio salário mínimo recebem de volta parte da CBS e do IBS que pagam. A LC 214/2025 fixa percentuais mínimos de devolução — maiores para despesas essenciais como gás de botijão, energia elétrica, água e esgoto (chegando à devolução integral da CBS nesses casos) — e a operacionalização é automática, via identificação do CPF na compra ou abatimento direto nas contas.",
+        "A lógica dos dois mecanismos é focalizar o alívio: em vez de desonerar um produto para todos os bolsos (o que beneficia mais quem consome mais), devolve-se o imposto a quem comprovadamente precisa."
+      ],
       "antes": "Desonerações variavam por estado e produto, sem devolução direta ao consumidor.",
       "depois": "Cesta básica nacional com alíquota zero (Anexo I da LC 214/2025). Cashback de CBS/IBS para famílias do CadÚnico com renda per capita de até meio salário mínimo.",
+      "naLetraDaLei": {
+        "referencia": "EC 132/2023, art. 8º",
+        "citacao": "Fica criada a Cesta Básica Nacional de Alimentos, que considerará a diversidade regional e cultural da alimentação do País e garantirá a alimentação saudável e nutricionalmente adequada, em observância ao direito social à alimentação previsto no art. 6º da Constituição Federal.",
+        "sintese": false
+      },
       "baseLegal": [
+        { "rotulo": "EC 132/2023, art. 8º", "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm" },
         { "rotulo": "LC 214/2025, Anexo I", "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" }
       ]
     },
@@ -76,9 +120,20 @@
       "titulo": "Alíquotas reduzidas: 60% e 30% de desconto para setores específicos",
       "categoria": "consumidor",
       "resumo": "Nem tudo paga a alíquota cheia: saúde, educação e outros setores têm redução de 60%; profissionais liberais regulamentados, de 30%. O enquadramento depende do código do produto (NCM) ou do serviço.",
+      "detalhes": [
+        "A redução de 60% alcança, entre outros: serviços de saúde e de educação, medicamentos e dispositivos médicos, transporte público coletivo, insumos agropecuários, produções artísticas, culturais e jornalísticas, e alimentos destinados ao consumo humano fora da cesta (que é zerada). Há ainda hipóteses de alíquota zero além da cesta — como medicamentos específicos e serviços de educação superior vinculados a programas como o Prouni — sempre listadas em anexo de lei complementar.",
+        "A redução de 30% vale para serviços de profissão intelectual regulamentada por conselho (advogados, contadores, engenheiros, médicos em pessoa jurídica própria etc.).",
+        "Dois cuidados práticos: primeiro, o enquadramento real depende do código NCM do produto ou da classificação do serviço — nunca assuma o desconto sem conferir o anexo; segundo, todo regime diferenciado tem contrapartida: a Constituição manda reequilibrar a alíquota de referência geral para compensar, ou seja, quanto mais exceções, maior a alíquota cheia de todo o resto."
+      ],
       "antes": "Benefícios fiscais espalhados por dezenas de leis estaduais e municipais, difíceis de comparar.",
-      "depois": "Reduções nacionais e uniformes: 60% para setores como saúde e educação; 30% para profissões regulamentadas (advogados, engenheiros, contadores etc.); produtor rural pequeno isento sem quebrar a cadeia de créditos.",
+      "depois": "Reduções nacionais e uniformes: 60% para setores como saúde e educação; 30% para profissões regulamentadas; produtor rural pequeno isento sem quebrar a cadeia de créditos.",
+      "naLetraDaLei": {
+        "referencia": "EC 132/2023, art. 9º",
+        "citacao": "A lei complementar que instituir o IBS e a CBS poderá prever regimes diferenciados de tributação — com redução de 60% ou de 30% das alíquotas e hipóteses de alíquota zero — desde que uniformes em todo o território nacional, com ajuste da alíquota de referência para reequilibrar a arrecadação.",
+        "sintese": true
+      },
       "baseLegal": [
+        { "rotulo": "EC 132/2023, art. 9º", "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm" },
         { "rotulo": "LC 214/2025 (anexos por setor)", "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" }
       ]
     },
@@ -87,8 +142,17 @@
       "titulo": "Split payment: o tributo sai na hora do pagamento",
       "categoria": "empresas",
       "resumo": "Em vez de a empresa receber o valor cheio e recolher o tributo no mês seguinte, o sistema de pagamento (Pix, cartão, boleto) separa a parte do imposto no ato.",
+      "detalhes": [
+        "É a inovação mais comentada da operacionalização: no momento da liquidação financeira, o meio de pagamento reparte o valor — o preço líquido vai ao vendedor, a parcela de CBS/IBS vai direto ao fisco. A LC 214/2025 prevê modalidades \"inteligente\" (calcula o tributo efetivamente devido na operação, considerando créditos) e \"simplificada\" (percentual fixo, com ajuste posterior), com implantação gradual conforme a maturidade dos sistemas de pagamento.",
+        "Os efeitos práticos são dois. Para o fisco, a inadimplência e a sonegação caem drasticamente — o tributo deixa de passar pelo caixa do contribuinte. Para as empresas, o fluxo de caixa muda: o dinheiro do imposto, que hoje fica em caixa por semanas até o vencimento, deixa de existir como capital de giro temporário. Negócios que operam com margem apertada e prazo de fornecedor precisam replanejar o ciclo financeiro antes de 2027."
+      ],
       "antes": "A empresa recebia o valor total da venda e recolhia os tributos depois — usando esse dinheiro como capital de giro temporário.",
       "depois": "O tributo é retido no momento da transação e vai direto ao fisco. Reduz sonegação, mas exige replanejamento de caixa das empresas.",
+      "naLetraDaLei": {
+        "referencia": "LC 214/2025 (disciplina do recolhimento na liquidação financeira)",
+        "citacao": "A lei disciplina o recolhimento do IBS e da CBS na liquidação financeira da operação (split payment), nas modalidades inteligente e simplificada, com implementação progressiva pelos prestadores de serviços de pagamento.",
+        "sintese": true
+      },
       "baseLegal": [
         { "rotulo": "LC 214/2025", "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" }
       ]
@@ -98,11 +162,107 @@
       "titulo": "Simples Nacional e MEI: o regime continua, com uma escolha a fazer",
       "categoria": "empresas",
       "resumo": "Quem está no Simples ou é MEI não é obrigado a migrar para o sistema novo — mas ganhou uma decisão estratégica sobre créditos.",
+      "detalhes": [
+        "O Simples Nacional e o MEI sobrevivem à reforma como regimes favorecidos. A novidade está na relação com os créditos do IVA: quem permanece integralmente no Simples transfere ao cliente empresarial apenas um crédito proporcional ao que efetivamente recolhe de CBS/IBS dentro da guia única — que é pouco. Isso pode tornar o fornecedor do Simples menos competitivo em vendas para empresas do regime regular, que passam a preferir fornecedores cujo tributo gera crédito cheio.",
+        "Para resolver isso, a LC 214/2025 criou a opção pelo \"regime regular\" de CBS/IBS: a empresa continua no Simples para os demais tributos (IRPJ, CPP etc.), mas apura CBS e IBS por fora, com alíquota e créditos integrais. Faz sentido, em geral, para quem vende majoritariamente para outras empresas (B2B); para quem vende ao consumidor final, o Simples cheio tende a seguir mais vantajoso. A primeira janela de opção correu até setembro de 2026, com efeitos a partir de 2027 — as próximas seguem o calendário da regulamentação."
+      ],
       "antes": "Regime favorecido único, sem interação com créditos de IVA.",
-      "depois": "O regime favorecido continua. A empresa pôde optar (prazo: setembro/2026) entre permanecer integralmente no Simples ou recolher CBS/IBS \"por fora\" a partir de 2027 — o que gera créditos cheios para seus clientes empresariais.",
+      "depois": "O regime favorecido continua. A empresa pode optar por recolher CBS/IBS \"por fora\" do Simples, gerando créditos cheios para seus clientes empresariais.",
+      "naLetraDaLei": {
+        "referencia": "LC 214/2025 (opção do optante do Simples pelo regime regular)",
+        "citacao": "O contribuinte optante pelo Simples Nacional pode exercer a opção de apurar e recolher o IBS e a CBS pelo regime regular, hipótese em que os adquirentes de seus bens e serviços se apropriam de crédito integral.",
+        "sintese": true
+      },
       "baseLegal": [
         { "rotulo": "LC 214/2025", "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" }
       ]
+    }
+  ],
+  "anoAAno": [
+    {
+      "ano": 2026,
+      "titulo": "Ano-teste: o novo sistema liga em modo de ensaio",
+      "descricao": "CBS de 0,9% e IBS de 0,1% passam a ser destacados nas notas fiscais, mas os valores são compensáveis com PIS/Cofins — e a LC 214/2025 dispensa do recolhimento efetivo o contribuinte em dia com as obrigações acessórias. É um ano de calibragem para o fisco (medir a base real do novo imposto) e de adaptação de sistemas para as empresas: novos campos no documento fiscal, novos códigos de classificação (CST/cClassTrib) e convivência integral com o sistema antigo.",
+      "oQueMuda": [
+        "Documentos fiscais passam a destacar CBS (0,9%) e IBS (0,1%)",
+        "Valores de teste compensáveis com PIS/Cofins — sem custo real a mais",
+        "Quem cumpre as obrigações acessórias fica dispensado do recolhimento (LC 214/2025)",
+        "Sistema antigo (PIS, Cofins, IPI, ICMS, ISS) segue valendo integralmente"
+      ],
+      "atencao": "Não trate o 1% de 2026 como custo adicional: a carga real do ano é neutra."
+    },
+    {
+      "ano": 2027,
+      "titulo": "A primeira troca de verdade: CBS entra cheia, PIS e Cofins acabam",
+      "descricao": "É o ano de maior mudança federal. PIS e Cofins são extintos e a CBS assume a alíquota de referência (estimada em ~8,8%, com redução transitória de 0,1 ponto em 2027–2028). O IPI é zerado para quase tudo — permanece apenas como proteção da Zona Franca de Manaus — e o Imposto Seletivo começa a incidir sobre os itens prejudiciais à saúde e ao meio ambiente. O IBS continua simbólico (0,1%), então ICMS e ISS seguem intactos.",
+      "oQueMuda": [
+        "PIS e Cofins extintos; CBS na alíquota cheia (estimativa ~8,7% em 2027–2028)",
+        "IPI zerado, exceto Zona Franca de Manaus",
+        "Imposto Seletivo instituído sobre itens específicos",
+        "ICMS e ISS ainda integrais; IBS segue em 0,1%"
+      ],
+      "atencao": "Alíquota da CBS marcada como estimativa: o valor definitivo depende de resolução do Senado."
+    },
+    {
+      "ano": 2028,
+      "titulo": "Ano de calibragem: tudo como 2027, com o fisco medindo",
+      "descricao": "Nenhuma alíquota nova entra em 2028. O período serve para avaliar a arrecadação da CBS cheia e ajustar as alíquotas de referência antes da fase mais delicada — a substituição do ICMS/ISS. Para as empresas, é a última janela tranquila para adequar precificação, contratos de longo prazo e sistemas à chegada do IBS progressivo.",
+      "oQueMuda": [
+        "Sem mudança de alíquotas em relação a 2027",
+        "Avaliação oficial da arrecadação para calibrar a alíquota de referência do IBS",
+        "Última janela de adaptação antes da transição do IBS"
+      ]
+    },
+    {
+      "ano": 2029,
+      "titulo": "Começa a troca estadual e municipal: ICMS e ISS a 90%",
+      "descricao": "Primeiro dos quatro degraus: ICMS e ISS passam a valer 90% das alíquotas originais, e o IBS entra com cerca de 10% do seu valor pleno. Benefícios fiscais estaduais (a \"guerra fiscal\") começam a minguar na mesma proporção — com o Fundo de Compensação de Benefícios Fiscais amparando contratos firmados até 2032. A dupla conformidade atinge o auge de complexidade: cinco tributos convivendo com dois novos.",
+      "oQueMuda": [
+        "ICMS e ISS reduzidos a 90% das alíquotas originais",
+        "IBS em ~10% do valor pleno (estimativa: ~1,77%)",
+        "Benefícios fiscais de ICMS reduzidos proporcionalmente, com fundo de compensação",
+        "Auge da dupla conformidade — dois sistemas completos em paralelo"
+      ],
+      "atencao": "O escalonamento exato do IBS nesses anos ainda depende de confirmação na regulamentação — leituras de mercado divergem."
+    },
+    {
+      "ano": 2030,
+      "titulo": "Segundo degrau: ICMS e ISS a 80%",
+      "descricao": "A substituição avança um quarto do caminho: tributos antigos a 80%, IBS em cerca de 20% do pleno. A cada degrau, mais peso da tributação migra das regras estaduais/municipais heterogêneas para a regra nacional única do IBS — e o crédito amplo vai alcançando fatia maior das compras.",
+      "oQueMuda": [
+        "ICMS e ISS reduzidos a 80% das alíquotas originais",
+        "IBS em ~20% do valor pleno (estimativa: ~3,54%)"
+      ]
+    },
+    {
+      "ano": 2031,
+      "titulo": "Terceiro degrau: ICMS e ISS a 70%",
+      "descricao": "Mais um degrau da escada: tributos antigos a 70%, IBS em cerca de 30% do pleno. Para o consumidor, a carga total tende a permanecer estável — a troca é de composição, não de tamanho (ver a linha do tempo do simulador para o efeito no seu caso).",
+      "oQueMuda": [
+        "ICMS e ISS reduzidos a 70% das alíquotas originais",
+        "IBS em ~30% do valor pleno (estimativa: ~5,31%)"
+      ]
+    },
+    {
+      "ano": 2032,
+      "titulo": "Último ano dos tributos antigos: ICMS e ISS a 60%",
+      "descricao": "Degrau final da convivência: ICMS e ISS valem 60% das alíquotas originais e o IBS chega a cerca de 40% do pleno. É o último ano de apuração dos tributos antigos e o prazo final de vigência dos benefícios fiscais compensáveis — em 31 de dezembro, ICMS e ISS deixam de existir.",
+      "oQueMuda": [
+        "ICMS e ISS reduzidos a 60% das alíquotas originais — último ano de vigência",
+        "IBS em ~40% do valor pleno (estimativa: ~7,08%)",
+        "Fim da janela dos benefícios fiscais estaduais compensáveis"
+      ]
+    },
+    {
+      "ano": 2033,
+      "titulo": "Sistema pleno: só CBS + IBS (e o Seletivo nos itens específicos)",
+      "descricao": "ICMS, ISS, PIS e Cofins são história. Todo o consumo passa a ser tributado por CBS (~8,8%) e IBS (~17,7%) — referência total estimada em ~26,5% — com crédito amplo em toda a cadeia, regras uniformes no país inteiro e cobrança no destino. Segue em curso apenas a transição federativa (até 2078), que redistribui a receita do IBS entre estados e municípios gradualmente, sem afetar quem paga.",
+      "oQueMuda": [
+        "ICMS e ISS extintos; sistema opera 100% em CBS + IBS",
+        "Alíquota de referência total estimada: ~26,5%",
+        "Regras nacionais únicas, crédito amplo e tributação no destino consolidados"
+      ],
+      "atencao": "As alíquotas de 2033 são estimativas de referência — os valores definitivos dependem de resolução do Senado."
     }
   ],
   "faq": [

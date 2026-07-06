@@ -19,9 +19,11 @@ export interface ReferenciaLegal {
   url: string;
 }
 
-export interface MarcoLinhaDoTempo {
-  periodo: string;
-  texto: string;
+export interface CitacaoLegal {
+  referencia: string;
+  citacao: string;
+  /** true = paráfrase fiel do dispositivo; false = pretende reproduzir o texto oficial (conferir no link). */
+  sintese: boolean;
 }
 
 export interface TopicoGuia {
@@ -29,12 +31,24 @@ export interface TopicoGuia {
   titulo: string;
   categoria: CategoriaTopico;
   resumo: string;
+  /** Parágrafos de aprofundamento — o "bruto" bem explicado. */
+  detalhes: string[];
   antes: string;
   depois: string;
-  linhaDoTempo?: MarcoLinhaDoTempo[];
+  naLetraDaLei?: CitacaoLegal;
   /** Quando true, o tópico oferece atalho para o simulador. */
   linkSimulador?: boolean;
+  /** Quando true, o tópico oferece atalho para a seção "Ano a ano". */
+  linkAnoAAno?: boolean;
   baseLegal: ReferenciaLegal[];
+}
+
+export interface AnoDoGuia {
+  ano: number;
+  titulo: string;
+  descricao: string;
+  oQueMuda: string[];
+  atencao?: string;
 }
 
 export interface PerguntaFrequente {
@@ -53,6 +67,7 @@ export interface DocumentoOficial {
 }
 
 export const TOPICOS_GUIA = dadosGuia.topicos as TopicoGuia[];
+export const ANOS_DO_GUIA = dadosGuia.anoAAno as AnoDoGuia[];
 export const PERGUNTAS_FREQUENTES = dadosGuia.faq as PerguntaFrequente[];
 export const DOCUMENTOS_OFICIAIS = dadosGuia.documentosOficiais as DocumentoOficial[];
 export const METADADOS_GUIA = {
@@ -66,11 +81,12 @@ const normalizar = (texto: string) =>
     .normalize('NFD')
     .replace(/[̀-ͯ]/g, '');
 
-/** Busca livre nos tópicos (título, resumo, antes/depois), sem distinção de acentos/caixa. */
+/** Busca livre nos tópicos (título, resumo, detalhes, antes/depois), sem distinção de acentos/caixa. */
 export function topicoCorresponde(topico: TopicoGuia, busca: string): boolean {
   const termo = normalizar(busca.trim());
   if (termo.length === 0) return true;
-  return normalizar(`${topico.titulo} ${topico.resumo} ${topico.antes} ${topico.depois}`).includes(termo);
+  const corpo = `${topico.titulo} ${topico.resumo} ${topico.detalhes.join(' ')} ${topico.antes} ${topico.depois}`;
+  return normalizar(corpo).includes(termo);
 }
 
 export function perguntaCorresponde(item: PerguntaFrequente, busca: string): boolean {

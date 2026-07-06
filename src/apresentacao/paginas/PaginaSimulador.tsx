@@ -2,7 +2,7 @@ import { Simulador } from '../componentes/Simulador';
 
 export function PaginaSimulador() {
   return (
-    <>
+    <div className="pagina-simulador">
       <section className="abertura">
         <h1 className="abertura__titulo">O que a reforma tributária muda para você?</h1>
         <p className="abertura__descricao">
@@ -12,6 +12,6 @@ export function PaginaSimulador() {
         </p>
       </section>
       <Simulador />
-    </>
+    </div>
   );
 }

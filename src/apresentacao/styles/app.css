@@ -54,9 +54,9 @@ a {
   align-items: baseline;
   justify-content: space-between;
   gap: 0.5rem 1.5rem;
-  max-width: 62rem;
+  max-width: var(--largura-pagina);
   margin: 0 auto;
-  padding: 1.5rem 1.5rem 0;
+  padding: 1.5rem 2rem 0;
 }
 
 .cabecalho__marca {
@@ -73,9 +73,15 @@ a {
 /* ---------- Conteúdo ---------- */
 
 .conteudo {
+  max-width: var(--largura-pagina);
+  margin: 0 auto;
+  padding: 3rem 2rem 4rem;
+}
+
+/* O simulador é uma ferramenta focada: coluna limitada, centrada. */
+.pagina-simulador {
   max-width: 62rem;
   margin: 0 auto;
-  padding: 3.5rem 1.5rem 4rem;
 }
 
 .abertura__titulo {
@@ -417,9 +423,9 @@ a {
 }
 
 .rodape__conteudo {
-  max-width: 62rem;
+  max-width: var(--largura-pagina);
   margin: 0 auto;
-  padding: 2.5rem 1.5rem 3rem;
+  padding: 2.5rem 2rem 3rem;
   display: grid;
   gap: 1.25rem;
 }
@@ -514,6 +520,68 @@ a {
   color: var(--branco);
 }
 
+/* ---------- Guia: layout de documentação (índice lateral + corpo largo) ---------- */
+
+.guia {
+  display: grid;
+  grid-template-columns: 13rem minmax(0, 1fr);
+  gap: 3.5rem;
+  align-items: start;
+}
+
+.guia__lateral {
+  position: sticky;
+  top: 1.5rem;
+}
+
+.guia__indice-titulo {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--neutro);
+  margin-bottom: 0.625rem;
+}
+
+.guia__indice ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.guia__indice-link {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: 0;
+  background: none;
+  padding: 0.375rem 0.625rem;
+  margin-left: -0.625rem;
+  border-radius: var(--raio-sm);
+  font-family: var(--fonte-corpo);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--neutro);
+  cursor: pointer;
+  transition: color var(--transicao), background var(--transicao);
+}
+
+.guia__indice-link:hover {
+  color: var(--tinta);
+  background: var(--superficie);
+}
+
+@media (max-width: 64rem) {
+  .guia {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .guia__lateral {
+    display: none;
+  }
+}
+
 /* ---------- Guia: seções e tópicos ---------- */
 
 .guia-secao {
@@ -579,33 +647,35 @@ a {
   white-space: nowrap;
 }
 
+.topico__grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 22rem;
+  gap: 1rem 3rem;
+  margin-top: 0.75rem;
+}
+
+@media (max-width: 56rem) {
+  .topico__grade {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .topico__resumo {
-  margin-top: 0.625rem;
+  font-size: 1.0625rem;
+  font-weight: 600;
   max-width: 70ch;
 }
 
-.topico__painel {
+.topico__detalhe {
   margin-top: 0.875rem;
-}
-
-.topico__painel > summary {
-  cursor: pointer;
-  font-weight: 600;
-  color: var(--terracota-texto);
-  width: fit-content;
-  border-radius: var(--raio-sm);
-}
-
-.topico__painel > summary:hover {
-  text-decoration: underline;
-  text-underline-offset: 2px;
+  max-width: 70ch;
 }
 
 .topico__comparacao {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
   gap: 1rem;
-  margin-top: 0.875rem;
+  margin-top: 1.5rem;
 }
 
 .topico__lado {
@@ -634,35 +704,179 @@ a {
   margin: 0;
 }
 
-.topico__evolucao {
-  list-style: none;
-  margin: 0.875rem 0 0;
-  padding: 0;
-  display: grid;
-  gap: 0.625rem;
+/* Aside do tópico: citação da lei + base legal */
+
+.letra-da-lei {
+  margin: 0;
+  background: var(--superficie);
+  border: 1px solid var(--superficie-borda);
+  border-radius: var(--raio-md);
+  padding: 1.25rem 1.375rem;
 }
 
-.topico__marco {
-  display: flex;
-  gap: 1rem;
-  align-items: baseline;
-}
-
-.topico__periodo {
-  flex-shrink: 0;
-  min-width: 6.5ch;
-  font-size: 0.875rem;
-  font-weight: 600;
+.letra-da-lei__marcador {
+  font-size: 0.8125rem;
+  font-weight: 700;
   color: var(--petroleo);
 }
 
-.topico__marco-texto {
-  font-size: 0.9375rem;
-  max-width: 62ch;
+.letra-da-lei__citacao {
+  margin-top: 0.625rem;
+  font-family: var(--fonte-display);
+  font-style: italic;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+.letra-da-lei__referencia {
+  margin-top: 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--tinta);
+}
+
+.letra-da-lei__aviso {
+  font-weight: 400;
+  color: var(--neutro);
 }
 
 .topico__fontes {
+  margin-top: 1.25rem;
+  font-size: 0.9375rem;
+}
+
+.topico__fontes-titulo {
+  font-family: var(--fonte-corpo);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--neutro);
+  margin: 0 0 0.375rem;
+}
+
+.topico__fontes-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.topico__atalhos {
   margin-top: 0.875rem;
+  font-size: 0.9375rem;
+}
+
+/* ---------- Guia: abas ano a ano ---------- */
+
+.abas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-top: 1.5rem;
+  border-bottom: 1px solid var(--superficie-borda);
+}
+
+.abas__aba {
+  border: 0;
+  background: none;
+  padding: 0.625rem 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--neutro);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: color var(--transicao), border-color var(--transicao);
+}
+
+.abas__aba:hover {
+  color: var(--tinta);
+}
+
+.abas__aba[aria-selected='true'] {
+  color: var(--tinta);
+  border-bottom-color: var(--terracota);
+}
+
+.painel-ano {
+  padding-top: 1.75rem;
+}
+
+.painel-ano__titulo {
+  font-size: 1.375rem;
+}
+
+.painel-ano__fase {
+  margin-top: 0.375rem;
+  font-size: 0.9375rem;
+  color: var(--petroleo);
+  font-weight: 600;
+}
+
+.painel-ano__descricao {
+  margin-top: 0.875rem;
+  max-width: 75ch;
+}
+
+.painel-ano__grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+  gap: 2rem 3.5rem;
+  margin-top: 1.75rem;
+}
+
+.painel-ano__subtitulo {
+  font-family: var(--fonte-corpo);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.painel-ano__lista {
+  margin: 0.75rem 0 0;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 0.5rem;
+  max-width: 60ch;
+}
+
+.painel-ano__atencao {
+  margin-top: 1rem;
+  font-size: 0.9375rem;
+  color: var(--petroleo);
+  font-weight: 600;
+  max-width: 56ch;
+}
+
+.tabela-anos {
+  width: 100%;
+  margin-top: 0.75rem;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+.tabela-anos th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--neutro);
+  padding: 0 0.625rem 0.5rem 0;
+  border-bottom: 1px solid var(--superficie-borda);
+}
+
+.tabela-anos td {
+  padding: 0.5rem 0.625rem 0.5rem 0;
+  border-bottom: 1px solid var(--superficie-borda);
+}
+
+.tabela-anos th.numerico,
+.tabela-anos td.numerico {
+  text-align: right;
+  font-family: var(--fonte-numerica);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabela-anos__nota {
+  margin-top: 0.625rem;
   font-size: 0.875rem;
   color: var(--neutro);
 }

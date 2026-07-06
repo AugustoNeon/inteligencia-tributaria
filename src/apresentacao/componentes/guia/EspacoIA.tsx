@@ -5,7 +5,7 @@
  */
 export function EspacoIA() {
   return (
-    <section className="ia-futura" aria-labelledby="titulo-ia">
+    <section className="ia-futura" id="ia" aria-labelledby="titulo-ia">
       <h2 id="titulo-ia" className="guia-secao__titulo">
         Pergunte à IA <span className="ia-futura__selo">em breve</span>
       </h2>
