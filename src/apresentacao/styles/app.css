@@ -1,0 +1,473 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--branco);
+  color: var(--tinta);
+  font-family: var(--fonte-corpo);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--fonte-display);
+  font-weight: 540;
+  line-height: 1.1;
+  text-wrap: balance;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--terracota-texto);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--terracota);
+  outline-offset: 2px;
+  border-radius: var(--raio-sm);
+}
+
+.numero {
+  font-family: var(--fonte-numerica);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Cabeçalho ---------- */
+
+.cabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.5rem 0;
+}
+
+.cabecalho__marca {
+  font-family: var(--fonte-display);
+  font-weight: 600;
+  font-size: 1.1875rem;
+}
+
+.cabecalho__dados {
+  font-size: 0.875rem;
+  color: var(--petroleo);
+}
+
+/* ---------- Conteúdo ---------- */
+
+.conteudo {
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 3.5rem 1.5rem 4rem;
+}
+
+.abertura__titulo {
+  font-size: clamp(1.875rem, 4.5vw, 2.75rem);
+  max-width: 22ch;
+}
+
+.abertura__descricao {
+  margin-top: 1rem;
+  max-width: 62ch;
+  font-size: 1.0625rem;
+  color: var(--neutro);
+}
+
+/* ---------- Controles da simulação ---------- */
+
+.controles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1.5rem 2.5rem;
+  margin-top: 2.5rem;
+}
+
+.campo__rotulo {
+  display: block;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  margin-bottom: 0.375rem;
+}
+
+.campo-valor__moldura {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid var(--superficie-borda);
+  border-radius: var(--raio-md);
+  padding: 0.625rem 0.875rem;
+  background: var(--branco);
+  transition: border-color var(--transicao);
+}
+
+.campo-valor__moldura:focus-within {
+  border-color: var(--terracota);
+  outline: 2px solid var(--terracota);
+  outline-offset: 1px;
+}
+
+.campo-valor__prefixo {
+  color: var(--neutro);
+  font-size: 1.125rem;
+}
+
+.campo-valor__entrada {
+  border: 0;
+  padding: 0;
+  width: 11ch;
+  font-family: var(--fonte-numerica);
+  font-variant-numeric: tabular-nums;
+  font-size: 1.375rem;
+  font-weight: 500;
+  color: var(--tinta);
+  background: transparent;
+}
+
+.campo-valor__entrada:focus {
+  outline: none;
+}
+
+.campo-valor__erro {
+  margin-top: 0.375rem;
+  font-size: 0.875rem;
+  color: var(--terracota-texto);
+  max-width: 30ch;
+}
+
+.segmentado {
+  display: inline-flex;
+  border: 1px solid var(--superficie-borda);
+  border-radius: var(--raio-md);
+  padding: 3px;
+  gap: 3px;
+  background: var(--superficie);
+}
+
+.segmentado__opcao {
+  position: relative;
+  display: inline-flex;
+}
+
+.segmentado__radio {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.segmentado__rotulo {
+  padding: 0.5rem 1.125rem;
+  border-radius: calc(var(--raio-md) - 3px);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--neutro);
+  transition: background var(--transicao), color var(--transicao);
+}
+
+.segmentado__radio:checked + .segmentado__rotulo {
+  background: var(--tinta);
+  color: var(--branco);
+}
+
+.segmentado__radio:focus-visible + .segmentado__rotulo {
+  outline: 2px solid var(--terracota);
+  outline-offset: 2px;
+}
+
+/* ---------- Resposta (nível 1) ---------- */
+
+.resposta {
+  margin-top: 3rem;
+  padding: 2rem;
+  background: var(--superficie);
+  border-radius: var(--raio-md);
+}
+
+.resposta__frase {
+  font-size: 1.3125rem;
+  line-height: 1.5;
+  max-width: 34em;
+}
+
+.resposta__frase strong {
+  font-family: var(--fonte-numerica);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.resposta__comparacao {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding: 0.375rem 0.875rem;
+  border-radius: 999px;
+  background: var(--petroleo);
+  color: var(--branco);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.resposta__comparacao .numero {
+  font-weight: 600;
+}
+
+.resposta__neutra {
+  display: inline-flex;
+  margin-top: 1rem;
+  padding: 0.375rem 0.875rem;
+  border-radius: 999px;
+  background: var(--petroleo-superficie);
+  color: var(--petroleo);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+/* ---------- Linha do tempo (2026–2033) ---------- */
+
+.linha-tempo {
+  margin-top: 3.5rem;
+}
+
+.linha-tempo__titulo {
+  font-size: 1.5rem;
+}
+
+.linha-tempo__grade {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 1.75rem;
+  border: 0;
+  padding: 0;
+}
+
+.linha-tempo__ano {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.375rem;
+  cursor: pointer;
+}
+
+.linha-tempo__radio {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.linha-tempo__percentual {
+  font-size: 0.8125rem;
+  color: var(--neutro);
+}
+
+.linha-tempo__coluna {
+  display: flex;
+  align-items: flex-end;
+  height: 8.5rem;
+  width: 100%;
+  justify-content: center;
+}
+
+.linha-tempo__barra {
+  width: min(100%, 2.75rem);
+  min-height: 4px;
+  border-radius: 3px 3px 0 0;
+  background: var(--barra-repouso);
+  transition: background var(--transicao);
+}
+
+.linha-tempo__ano:hover .linha-tempo__barra {
+  background: var(--terracota-suave);
+}
+
+.linha-tempo__radio:checked ~ .linha-tempo__coluna .linha-tempo__barra {
+  background: var(--terracota);
+}
+
+.linha-tempo__radio:focus-visible ~ .linha-tempo__coluna .linha-tempo__barra {
+  outline: 2px solid var(--terracota);
+  outline-offset: 2px;
+}
+
+.linha-tempo__valor-ano {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--neutro);
+  border-top: 2px solid var(--superficie-borda);
+  width: 100%;
+  text-align: center;
+  padding-top: 0.375rem;
+  transition: color var(--transicao), border-color var(--transicao);
+}
+
+.linha-tempo__radio:checked ~ .linha-tempo__valor-ano {
+  color: var(--tinta);
+  border-top-color: var(--terracota);
+}
+
+.linha-tempo__fase {
+  margin-top: 1.25rem;
+  font-size: 0.9375rem;
+  color: var(--neutro);
+  max-width: 70ch;
+}
+
+/* ---------- Detalhamento (nível 2) ---------- */
+
+.detalhe {
+  margin-top: 3.5rem;
+}
+
+.detalhe__titulo {
+  font-size: 1.5rem;
+}
+
+.detalhe__tabela {
+  width: 100%;
+  margin-top: 1.5rem;
+  border-collapse: collapse;
+}
+
+.detalhe__tabela th {
+  text-align: left;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--neutro);
+  padding: 0 0.75rem 0.625rem;
+  border-bottom: 1px solid var(--superficie-borda);
+}
+
+.detalhe__tabela th.numerico,
+.detalhe__tabela td.numerico {
+  text-align: right;
+  font-family: var(--fonte-numerica);
+  font-variant-numeric: tabular-nums;
+}
+
+.detalhe__tabela td {
+  padding: 0.875rem 0.75rem;
+  border-bottom: 1px solid var(--superficie-borda);
+  vertical-align: top;
+}
+
+.detalhe__nome {
+  font-weight: 600;
+}
+
+.detalhe__explicacao {
+  margin-top: 0.25rem;
+  font-size: 0.9375rem;
+  color: var(--neutro);
+  max-width: 44ch;
+}
+
+.detalhe__compensacao {
+  margin-top: 0.25rem;
+  font-size: 0.9375rem;
+  color: var(--petroleo);
+  max-width: 44ch;
+}
+
+.detalhe__total td {
+  font-weight: 700;
+  border-bottom: 0;
+  padding-top: 1.125rem;
+}
+
+.detalhe__total .detalhe__efetiva {
+  font-weight: 400;
+  color: var(--neutro);
+  font-family: var(--fonte-corpo);
+}
+
+.nota-estimativa {
+  margin-top: 1rem;
+  font-size: 0.9375rem;
+  color: var(--neutro);
+  max-width: 70ch;
+}
+
+/* ---------- Rodapé ---------- */
+
+.rodape {
+  background: var(--superficie);
+  margin-top: 2rem;
+}
+
+.rodape__conteudo {
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 3rem;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.rodape__aviso {
+  font-weight: 600;
+  max-width: 70ch;
+}
+
+.rodape__fontes {
+  font-size: 0.9375rem;
+  color: var(--neutro);
+  max-width: 70ch;
+}
+
+/* ---------- Responsivo e movimento ---------- */
+
+@media (max-width: 40rem) {
+  .conteudo {
+    padding-top: 2.5rem;
+  }
+
+  .resposta {
+    padding: 1.5rem;
+  }
+
+  .linha-tempo__coluna {
+    height: 6rem;
+  }
+
+  .linha-tempo__grade {
+    gap: 0.375rem;
+  }
+
+  .linha-tempo__percentual {
+    font-size: 0.6875rem;
+  }
+
+  .linha-tempo__valor-ano {
+    font-size: 0.8125rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

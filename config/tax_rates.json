@@ -1,0 +1,100 @@
+{
+  "versao": "0.2.0",
+  "atualizadoEm": "2026-07-06",
+  "baseLegal": ["EC 132/2023", "LC 214/2025", "LC 227/2026"],
+  "fontesOficiais": [
+    "https://www.gov.br/fazenda",
+    "https://www.gov.br/receitafederal",
+    "Comitê Gestor do IBS (CGIBS)",
+    "Senado Federal (resoluções de alíquota de referência)"
+  ],
+  "notas": [
+    "Alíquotas com estimativa=true ainda não estão fixadas em lei; dependem de Resolução do Senado e do CGIBS.",
+    "ICMS (18%) e ISS (3%) são alíquotas modais de referência; variam por UF/município.",
+    "Em 2026 os valores de CBS/IBS recolhidos são compensáveis com PIS/COFINS (campo compensavelCom); a carga real dos novos tributos é neutra.",
+    "Escalonamento do IBS 2029-2032: adotada a leitura proporcional linear (10/20/30/40% do pleno), que mantém a carga total aproximadamente constante. Existe leitura alternativa de mercado (10/30/50/80). Confirmar contra a regulamentação final — ver DOMAIN.md §4.",
+    "Cálculo v0 é 'por fora' e sem créditos — ver simplificações em DOMAIN.md §7.",
+    "Ao alterar valores aqui, registrar a fonte legal no campo correspondente e no commit (RULES.md §2.4)."
+  ],
+  "regimesDiferenciados": {
+    "_obs": "Documentados para o roadmap; AINDA NÃO aplicados pelo motor de cálculo (v0). Enquadramento real depende de NCM/código de serviço.",
+    "cestaBasicaNacional": { "reducaoPercentual": 100, "fonte": "Anexo I LC 214/2025", "obs": "Alíquota zero" },
+    "reducao60": { "reducaoPercentual": 60, "obs": "Setores específicos (ex.: saúde, educação). Verificar Anexo por CNAE/NCM." },
+    "reducao30": { "reducaoPercentual": 30, "obs": "Profissionais liberais de profissão regulamentada." },
+    "pequenoProdutorRural": { "isento": true, "obs": "Isento de IBS/CBS; comprador mantém direito a crédito." },
+    "simplesNacionalMei": { "regimeProprio": true, "obs": "Opção até setembro/2026 entre regime favorecido ou migração em 2027." }
+  },
+  "anos": {
+    "2026": {
+      "fase": "Ano-teste: CBS 0,9% e IBS 0,1% compensáveis com PIS/COFINS",
+      "tributos": [
+        { "tributo": "PIS/COFINS", "aliquota": 0.0925, "incideSobre": ["mercadoria", "servico"], "estimativa": false },
+        { "tributo": "ICMS", "aliquota": 0.18, "incideSobre": ["mercadoria"], "estimativa": true },
+        { "tributo": "ISS", "aliquota": 0.03, "incideSobre": ["servico"], "estimativa": true },
+        { "tributo": "CBS", "aliquota": 0.009, "incideSobre": ["mercadoria", "servico"], "compensavelCom": "PIS/COFINS", "estimativa": false },
+        { "tributo": "IBS", "aliquota": 0.001, "incideSobre": ["mercadoria", "servico"], "compensavelCom": "PIS/COFINS", "estimativa": false }
+      ]
+    },
+    "2027": {
+      "fase": "CBS integral substitui PIS/COFINS (com redução de 0,1 p.p.); IPI zerado exceto ZFM",
+      "tributos": [
+        { "tributo": "CBS", "aliquota": 0.087, "incideSobre": ["mercadoria", "servico"], "estimativa": true },
+        { "tributo": "IBS", "aliquota": 0.001, "incideSobre": ["mercadoria", "servico"], "estimativa": false },
+        { "tributo": "ICMS", "aliquota": 0.18, "incideSobre": ["mercadoria"], "estimativa": true },
+        { "tributo": "ISS", "aliquota": 0.03, "incideSobre": ["servico"], "estimativa": true }
+      ]
+    },
+    "2028": {
+      "fase": "Igual a 2027",
+      "tributos": [
+        { "tributo": "CBS", "aliquota": 0.087, "incideSobre": ["mercadoria", "servico"], "estimativa": true },
+        { "tributo": "IBS", "aliquota": 0.001, "incideSobre": ["mercadoria", "servico"], "estimativa": false },
+        { "tributo": "ICMS", "aliquota": 0.18, "incideSobre": ["mercadoria"], "estimativa": true },
+        { "tributo": "ISS", "aliquota": 0.03, "incideSobre": ["servico"], "estimativa": true }
+      ]
+    },
+    "2029": {
+      "fase": "Transição: ICMS/ISS a 90%; IBS em ~10% da referência",
+      "tributos": [
+        { "tributo": "CBS", "aliquota": 0.088, "incideSobre": ["mercadoria", "servico"], "estimativa": true },
+        { "tributo": "IBS", "aliquota": 0.0177, "incideSobre": ["mercadoria", "servico"], "estimativa": true },
+        { "tributo": "ICMS", "aliquota": 0.162, "incideSobre": ["mercadoria"], "estimativa": true },
+        { "tributo": "ISS", "aliquota": 0.027, "incideSobre": ["servico"], "estimativa": true }
+      ]
+    },
+    "2030": {
+      "fase": "Transição: ICMS/ISS a 80%; IBS em ~20% da referência",
+      "tributos": [
+        { "tributo": "CBS", "aliquota": 0.088, "incideSobre": ["mercadoria", "servico"], "estimativa": true },
+        { "tributo": "IBS", "aliquota": 0.0354, "incideSobre": ["mercadoria", "servico"], "estimativa": true },
+        { "tributo": "ICMS", "aliquota": 0.144, "incideSobre": ["mercadoria"], "estimativa": true },
+        { "tributo": "ISS", "aliquota": 0.024, "incideSobre": ["servico"], "estimativa": true }
+      ]
+    },
+    "2031": {
+      "fase": "Transição: ICMS/ISS a 70%; IBS em ~30% da referência",
+      "tributos": [
+        { "tributo": "CBS", "aliquota": 0.088, "incideSobre": ["mercadoria", "servico"], "estimativa": true },
+        { "tributo": "IBS", "aliquota": 0.0531, "incideSobre": ["mercadoria", "servico"], "estimativa": true },
+        { "tributo": "ICMS", "aliquota": 0.126, "incideSobre": ["mercadoria"], "estimativa": true },
+        { "tributo": "ISS", "aliquota": 0.021, "incideSobre": ["servico"], "estimativa": true }
+      ]
+    },
+    "2032": {
+      "fase": "Transição: ICMS/ISS a 60%; IBS em ~40% da referência",
+      "tributos": [
+        { "tributo": "CBS", "aliquota": 0.088, "incideSobre": ["mercadoria", "servico"], "estimativa": true },
+        { "tributo": "IBS", "aliquota": 0.0708, "incideSobre": ["mercadoria", "servico"], "estimativa": true },
+        { "tributo": "ICMS", "aliquota": 0.108, "incideSobre": ["mercadoria"], "estimativa": true },
+        { "tributo": "ISS", "aliquota": 0.018, "incideSobre": ["servico"], "estimativa": true }
+      ]
+    },
+    "2033": {
+      "fase": "Sistema pleno: apenas CBS + IBS; ICMS e ISS extintos",
+      "tributos": [
+        { "tributo": "CBS", "aliquota": 0.088, "incideSobre": ["mercadoria", "servico"], "estimativa": true },
+        { "tributo": "IBS", "aliquota": 0.177, "incideSobre": ["mercadoria", "servico"], "estimativa": true }
+      ]
+    }
+  }
+}
