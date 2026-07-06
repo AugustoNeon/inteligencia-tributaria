@@ -1,6 +1,6 @@
 # STATE.md — estado atual do projeto
 
-> Snapshot sobrescrito a cada sessão. Histórico em `docs/logs/`. Última atualização: **2026-07-06** (log `2026-07-06-05`).
+> Snapshot sobrescrito a cada sessão. Histórico em `docs/logs/`. Última atualização: **2026-07-06** (log `2026-07-06-06`).
 >
 > **Git**: remote `origin` = github.com/AugustoNeon/inteligencia-tributaria (push autorizado; fazer commits frequentes + push sem perguntar). **Sempre mostrar http://localhost:5173 ao usuário quando o dev server estiver rodando.**
 
@@ -36,9 +36,14 @@ Tudo passando em 2026-07-06. Verificado no navegador (desktop e 375px, sem overf
 
 Motor: cálculo "por fora", sem créditos, sem regimes diferenciados, sem IS, ICMS/ISS modais — DOMAIN.md §7. UI: sem entrada por XML de NF-e (só valor manual). IA de perguntas: **apenas espaço reservado** (MVP-3). ⚠️ O feed da Câmara não pôde ser validado ponta a ponta nesta máquina (proxy corporativo bloqueia o domínio com 403/TLS interceptado); o caminho de erro/fallback foi validado ao vivo e o adapter tem testes com fixture — **validar numa rede aberta**.
 
+## Integração com a calculadora oficial (ADR-0005)
+
+- `npm run atualizar-aliquotas` — sincroniza CBS/IBS do config com os dados abertos do Piloto RTC (Receita), com carimbo de fonte/versão. **⚠ PENDENTE DE PRIMEIRA EXECUÇÃO**: o WAF bloqueou temporariamente este IP após as sondagens da sessão 06. Valores oficiais já observados: CBS plena 8,5% (8,4% em 2027–28), IBS pleno 18,5%, total 27% — nosso config ainda tem as estimativas antigas (8,8/17,7/26,5). Ao rodar: revisar diff, atualizar expectativa 2033 dos testes de integração (27000 centavos p/ R$ 1.000) e os números citados em `config/guia.json` e `DOMAIN.md` §3.
+- Testes de ouro em `src/calculo/validacao/` — comparam o motor com o cálculo oficial; pulam sozinhos quando a API está inacessível (mostram "skipped" no `npm test`).
+
 ## Próximos passos sugeridos
 
-1. Validar o feed da Câmara numa rede sem proxy corporativo.
-2. Regimes diferenciados no motor (cesta básica, 60%, 30%) — dados já no config; adicionar dimensão "categoria do item" ao caso de uso.
-3. Parser de NF-e (XML) como adapter de entrada (PROJECT.md §MVP-1).
-4. `/impeccable critique` nas duas páginas e publicar (hospedagem estática).
+1. **Rodar `npm run atualizar-aliquotas`** (desta ou de outra rede) e concluir a atualização de números (ver seção acima).
+2. Regimes diferenciados no motor usando cClassTrib/NCM dos dados abertos oficiais.
+3. Validar o feed da Câmara numa rede sem proxy corporativo.
+4. Parser de NF-e (XML) como adapter de entrada; `/impeccable critique` nas duas páginas; publicar.
