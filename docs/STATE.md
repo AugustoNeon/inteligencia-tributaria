@@ -1,6 +1,8 @@
 # STATE.md — estado atual do projeto
 
-> Snapshot sobrescrito a cada sessão. Histórico em `docs/logs/`. Última atualização: **2026-07-06** (log `2026-07-06-04`).
+> Snapshot sobrescrito a cada sessão. Histórico em `docs/logs/`. Última atualização: **2026-07-06** (log `2026-07-06-05`).
+>
+> **Git**: remote `origin` = github.com/AugustoNeon/inteligencia-tributaria (push autorizado; fazer commits frequentes + push sem perguntar). **Sempre mostrar http://localhost:5173 ao usuário quando o dev server estiver rodando.**
 
 ## O que existe
 
@@ -17,7 +19,7 @@
 - **`config/tax_rates.json` v0.2.0** — cronograma completo, base legal, regimes diferenciados documentados (não aplicados no motor ainda).
 - **Bounded context `conteudo`** — guia e FAQ curados em `config/guia.json` (8 tópicos com antes/depois + linha do tempo, 8 FAQs, 5 marcos legais, tudo com fonte) + tipos/busca em `src/conteudo/`.
 - **Bounded context `atualizacoes`** (hexagonal) — port `FonteDeAtualizacoes`, adapter da API de Dados Abertos da Câmara (anticorrupção + erros nomeados), filtro puro por tipo/busca. (ADR-0004)
-- **Página "Guia da reforma"** (`#/guia`, hash routing) — busca e filtros por categoria, tópicos com "Como é hoje × como fica" e "Como muda ano a ano", documentos oficiais (curados + feed vivo da Câmara com cache de 30 min e fallback em erro), FAQ, e **espaço reservado da IA** (MVP-3, sem funcionalidade — mock desabilitado).
+- **Página "Guia da reforma"** (`#/guia`, hash routing) — **layout de documentação em tela cheia** (container 96rem, índice lateral fixo, ~89% da largura em uso): busca e filtros por categoria; tópicos densos em duas colunas (2–3 parágrafos de aprofundamento + antes/depois sempre visível + aside "na letra da lei" com citação do dispositivo e flag de fidelidade `sintese`); seção **"A reforma ano a ano"** com abas 2026–2033 (narrativa curada + tabela de alíquotas vigentes lida do mesmo config do simulador); documentos oficiais (curados + feed vivo da Câmara com cache de 30 min e fallback em erro); FAQ; **espaço reservado da IA** (MVP-3, sem funcionalidade). Simulador segue em coluna focada de 62rem.
 
 ## Como rodar
 
