@@ -10,14 +10,14 @@
       "id": "iva-dual",
       "titulo": "IVA Dual: CBS e IBS no lugar de cinco tributos",
       "categoria": "fundamentos",
-      "resumo": "O Brasil adota o modelo de IVA (imposto sobre valor agregado) usado na maior parte do mundo, com dois tributos gêmeos: a CBS, federal, e o IBS, de estados e municípios. Juntos, a alíquota de referência estimada é de ~26,5%.",
+      "resumo": "O Brasil adota o modelo de IVA (imposto sobre valor agregado) usado na maior parte do mundo, com dois tributos gêmeos: a CBS, federal, e o IBS, de estados e municípios. Juntos, a alíquota de referência oficial é de 27%.",
       "detalhes": [
         "Num IVA, o imposto incide sobre o valor que cada elo da cadeia agrega — e não sobre o faturamento inteiro a cada venda. O Brasil optou por um modelo \"dual\" para preservar o pacto federativo: a CBS (Contribuição sobre Bens e Serviços) fica com a União e substitui PIS e Cofins; o IBS (Imposto sobre Bens e Serviços) pertence a estados e municípios e substitui ICMS e ISS. Os dois têm a mesma base de cálculo, as mesmas hipóteses de incidência e as mesmas exceções — o que acaba com a guerra de interpretações entre fiscos.",
-        "As alíquotas de referência serão fixadas por resolução do Senado Federal para manter a arrecadação total (princípio da neutralidade). As estimativas oficiais giram em torno de 8,8% para a CBS e 17,7% para o IBS — cerca de 26,5% somados, com projeções de mercado chegando a ~28%. Cada estado e município poderá ajustar a própria alíquota de IBS para cima ou para baixo, mas com regras nacionais uniformes.",
+        "As alíquotas de referência são fixadas por resolução do Senado Federal para manter a arrecadação total (princípio da neutralidade). Os valores oficiais do Piloto RTC da Receita são 8,5% para a CBS (plena) e 18,5% para o IBS — 27% somados. Cada estado e município poderá ajustar a própria alíquota de IBS para cima ou para baixo, mas com regras nacionais uniformes.",
         "A administração também muda: a CBS fica com a Receita Federal, e o IBS será gerido por um Comitê Gestor (CGIBS) formado por representantes de estados e municípios — uma instituição nova, criada justamente para dar tratamento único ao imposto em todo o território."
       ],
       "antes": "Cinco tributos sobre o consumo (PIS, Cofins, IPI, ICMS e ISS), cada um com regras próprias, variando por estado e município — e cobrança de imposto sobre imposto (efeito cascata).",
-      "depois": "Dois tributos com a mesma base e regras nacionais: CBS (federal, referência estimada de 8,8%) e IBS (estadual + municipal, referência estimada de 17,7%), mais o Imposto Seletivo para itens específicos.",
+      "depois": "Dois tributos com a mesma base e regras nacionais: CBS (federal, referência oficial de 8,5%) e IBS (estadual + municipal, referência oficial de 18,5%), mais o Imposto Seletivo para itens específicos.",
       "naLetraDaLei": {
         "referencia": "Constituição Federal, art. 156-A (incluído pela EC 132/2023)",
         "citacao": "Lei complementar instituirá imposto sobre bens e serviços de competência compartilhada entre Estados, Distrito Federal e Municípios.",
@@ -194,7 +194,7 @@
     {
       "ano": 2027,
       "titulo": "A primeira troca de verdade: CBS entra cheia, PIS e Cofins acabam",
-      "descricao": "É o ano de maior mudança federal. PIS e Cofins são extintos e a CBS assume a alíquota de referência (estimada em ~8,8%, com redução transitória de 0,1 ponto em 2027–2028). O IPI é zerado para quase tudo — permanece apenas como proteção da Zona Franca de Manaus — e o Imposto Seletivo começa a incidir sobre os itens prejudiciais à saúde e ao meio ambiente. O IBS continua simbólico (0,1%), então ICMS e ISS seguem intactos.",
+      "descricao": "É o ano de maior mudança federal. PIS e Cofins são extintos e a CBS entra a 8,4% — 0,1 ponto abaixo da referência plena de 8,5%, redução válida em 2027–2028. O IPI é zerado para quase tudo — permanece apenas como proteção da Zona Franca de Manaus — e o Imposto Seletivo começa a incidir sobre os itens prejudiciais à saúde e ao meio ambiente. O IBS continua simbólico (0,1%), então ICMS e ISS seguem intactos.",
       "oQueMuda": [
         "PIS e Cofins extintos; CBS na alíquota cheia (estimativa ~8,7% em 2027–2028)",
         "IPI zerado, exceto Zona Franca de Manaus",
@@ -256,10 +256,10 @@
     {
       "ano": 2033,
       "titulo": "Sistema pleno: só CBS + IBS (e o Seletivo nos itens específicos)",
-      "descricao": "ICMS, ISS, PIS e Cofins são história. Todo o consumo passa a ser tributado por CBS (~8,8%) e IBS (~17,7%) — referência total estimada em ~26,5% — com crédito amplo em toda a cadeia, regras uniformes no país inteiro e cobrança no destino. Segue em curso apenas a transição federativa (até 2078), que redistribui a receita do IBS entre estados e municípios gradualmente, sem afetar quem paga.",
+      "descricao": "ICMS, ISS, PIS e Cofins são história. Todo o consumo passa a ser tributado por CBS (8,5%) e IBS (18,5%) — referência total oficial de 27% — com crédito amplo em toda a cadeia, regras uniformes no país inteiro e cobrança no destino. Segue em curso apenas a transição federativa (até 2078), que redistribui a receita do IBS entre estados e municípios gradualmente, sem afetar quem paga.",
       "oQueMuda": [
         "ICMS e ISS extintos; sistema opera 100% em CBS + IBS",
-        "Alíquota de referência total estimada: ~26,5%",
+        "Alíquota de referência total oficial: 27%",
         "Regras nacionais únicas, crédito amplo e tributação no destino consolidados"
       ],
       "atencao": "As alíquotas de 2033 são estimativas de referência — os valores definitivos dependem de resolução do Senado."
@@ -269,7 +269,7 @@
     {
       "id": "carga-aumenta",
       "pergunta": "A carga tributária total vai aumentar?",
-      "resposta": "A reforma foi desenhada para manter a arrecadação total (neutralidade): a alíquota de referência estimada em ~26,5% recompõe o que os cinco tributos antigos já arrecadavam. Na prática, o efeito varia por setor — quem hoje paga pouco ISS tende a pagar mais; quem sofre cascata de ICMS tende a pagar menos. Use o simulador para o seu caso.",
+      "resposta": "A reforma foi desenhada para manter a arrecadação total (neutralidade): a alíquota de referência oficial de 27% recompõe o que os cinco tributos antigos já arrecadavam. Na prática, o efeito varia por setor — quem hoje paga pouco ISS tende a pagar mais; quem sofre cascata de ICMS tende a pagar menos. Use o simulador para o seu caso.",
       "fonte": "EC 132/2023; estimativas do Ministério da Fazenda"
     },
     {
@@ -305,7 +305,7 @@
     {
       "id": "servicos-pagam-mais",
       "pergunta": "Serviços vão pagar mais imposto?",
-      "resposta": "Em geral, a alíquota nominal sobre serviços sobe (hoje o ISS fica entre 2% e 5%; a referência do IVA é ~26,5%). Mas o efeito real depende dos créditos que o prestador passa a aproveitar, das reduções (30% para profissões regulamentadas, 60% para saúde/educação) e do perfil dos clientes. É o caso clássico para simular antes de concluir.",
+      "resposta": "Em geral, a alíquota nominal sobre serviços sobe (hoje o ISS fica entre 2% e 5%; a referência do IVA é 27%). Mas o efeito real depende dos créditos que o prestador passa a aproveitar, das reduções (30% para profissões regulamentadas, 60% para saúde/educação) e do perfil dos clientes. É o caso clássico para simular antes de concluir.",
       "fonte": "LC 214/2025; estimativas de referência"
     },
     {

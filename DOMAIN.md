@@ -32,22 +32,22 @@
 
 ## 3. Tributos NOVOS
 
-| Tributo | Esfera | Alíquota de referência (estimada) | Vigência plena |
-|---------|--------|-----------------------------------|----------------|
-| CBS | Federal | ~8,8% | 2027 |
-| IBS | Estadual + Municipal | ~17,7% | 2033 (progressivo 2029–2032) |
+| Tributo | Esfera | Alíquota de referência (oficial, Piloto RTC) | Vigência plena |
+|---------|--------|-----------------------------------------------|----------------|
+| CBS | Federal | 8,4% (2027–2028) → 8,5% (2029+) | 2027 (reduzida) / 2029 (plena) |
+| IBS | Estadual + Municipal | 18,5% | 2033 (progressivo 2029–2032) |
 | IS | Federal | Variável por item | 2027 |
 
-**Alíquota total de referência do IVA Dual (CBS + IBS): ~26,5%** (estimativas de mercado chegam a citar até ~28%).
+**Alíquota total de referência do IVA Dual (CBS + IBS): 27%** — valor oficial confirmado via Piloto RTC (banco V0038, 2026-06-26); sincronizado em `config/tax_rates.json` via `npm run atualizar-aliquotas`.
 
 ## 4. Cronograma de transição (o coração do motor de simulação)
 
 Este cronograma é a lógica central do cálculo. Cada ano tem um estado tributário diferente.
 
 - **2026 — Ano de teste.** CBS a 0,9% + IBS a 0,1% (total 1%). Valor recolhido é compensável com PIS/Cofins e outros tributos federais. **Sem impacto real de carga.** Sistema atual (PIS/Cofins/ICMS/ISS/IPI) continua vigente e sendo recolhido normalmente ("dupla conformidade").
-- **2027 — CBS cheia.** PIS e Cofins **extintos**. CBS assume alíquota de referência (~8,8%). IPI zerado (salvo Zona Franca de Manaus). IS instituído. IBS permanece simbólico em 0,1%.
-- **2028 — CBS cheia + IBS ainda simbólico.** IBS segue em 0,1%. Avaliação de impacto na arrecadação.
-- **2029 a 2032 — Transição do IBS.** ICMS e ISS reduzidos em **10% ao ano** (90/80/70/60% da alíquota original); IBS sobe para compensar. ⚠️ As leituras de mercado divergem sobre o escalonamento exato do IBS nesses anos: proporcional linear (10/20/30/40% do pleno — **adotada em `config/tax_rates.json`**, por manter a carga total aproximadamente constante) vs. escalonamento 10/30/50/80. Confirmar contra a regulamentação final antes de uso em produção. CBS já plena.
+- **2027 — CBS cheia (com redução transitória).** PIS e Cofins **extintos**. CBS entra em 8,4% (0,1 ponto abaixo da referência plena, redução válida até 2028). IPI zerado (salvo Zona Franca de Manaus). IS instituído. IBS permanece simbólico em 0,1%.
+- **2028 — CBS ainda a 8,4% + IBS ainda simbólico.** IBS segue em 0,1%. Avaliação de impacto na arrecadação.
+- **2029 a 2032 — Transição do IBS.** CBS sobe para a referência plena de 8,5%. ICMS e ISS reduzidos em **10% ao ano** (90/80/70/60% da alíquota original); IBS sobe para compensar, em escalonamento **linear** sobre 18,5% (10/20/30/40% do pleno em 2029–2032) — **confirmado pelo Piloto RTC** e já adotado em `config/tax_rates.json`.
 - **2033 — Sistema consolidado.** ICMS, ISS, PIS, Cofins extintos. Opera 100% em CBS + IBS.
 - **2029–2078 — Transição federativa** (paralela): mudança gradual, em ~50 anos, da cobrança do local de produção (origem) para o de consumo (destino). Relevante para versões futuras, não para o cálculo de carga do MVP.
 

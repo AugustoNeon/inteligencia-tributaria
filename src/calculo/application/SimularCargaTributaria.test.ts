@@ -22,7 +22,7 @@ describe('SimularCargaTributaria (integração com config/tax_rates.json)', () =
 
   it('simula R$ 1.000,00 de mercadoria em 2033 (sistema pleno)', () => {
     const carga = simular.executar({ valorOperacaoCentavos: 100_000, ano: 2033, tipoOperacao: 'mercadoria' });
-    expect(carga.total.centavos).toBe(26500);
+    expect(carga.total.centavos).toBe(27000);
     expect(carga.itens.map((i) => i.tributo).sort()).toEqual(['CBS', 'IBS']);
   });
 

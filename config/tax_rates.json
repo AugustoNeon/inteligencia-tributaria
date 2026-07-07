@@ -1,7 +1,11 @@
 {
   "versao": "0.2.0",
-  "atualizadoEm": "2026-07-06",
-  "baseLegal": ["EC 132/2023", "LC 214/2025", "LC 227/2026"],
+  "atualizadoEm": "2026-07-07",
+  "baseLegal": [
+    "EC 132/2023",
+    "LC 214/2025",
+    "LC 227/2026"
+  ],
   "fontesOficiais": [
     "https://www.gov.br/fazenda",
     "https://www.gov.br/receitafederal",
@@ -18,83 +22,360 @@
   ],
   "regimesDiferenciados": {
     "_obs": "Documentados para o roadmap; AINDA NÃO aplicados pelo motor de cálculo (v0). Enquadramento real depende de NCM/código de serviço.",
-    "cestaBasicaNacional": { "reducaoPercentual": 100, "fonte": "Anexo I LC 214/2025", "obs": "Alíquota zero" },
-    "reducao60": { "reducaoPercentual": 60, "obs": "Setores específicos (ex.: saúde, educação). Verificar Anexo por CNAE/NCM." },
-    "reducao30": { "reducaoPercentual": 30, "obs": "Profissionais liberais de profissão regulamentada." },
-    "pequenoProdutorRural": { "isento": true, "obs": "Isento de IBS/CBS; comprador mantém direito a crédito." },
-    "simplesNacionalMei": { "regimeProprio": true, "obs": "Opção até setembro/2026 entre regime favorecido ou migração em 2027." }
+    "cestaBasicaNacional": {
+      "reducaoPercentual": 100,
+      "fonte": "Anexo I LC 214/2025",
+      "obs": "Alíquota zero"
+    },
+    "reducao60": {
+      "reducaoPercentual": 60,
+      "obs": "Setores específicos (ex.: saúde, educação). Verificar Anexo por CNAE/NCM."
+    },
+    "reducao30": {
+      "reducaoPercentual": 30,
+      "obs": "Profissionais liberais de profissão regulamentada."
+    },
+    "pequenoProdutorRural": {
+      "isento": true,
+      "obs": "Isento de IBS/CBS; comprador mantém direito a crédito."
+    },
+    "simplesNacionalMei": {
+      "regimeProprio": true,
+      "obs": "Opção até setembro/2026 entre regime favorecido ou migração em 2027."
+    }
   },
   "anos": {
     "2026": {
       "fase": "Ano-teste: CBS 0,9% e IBS 0,1% compensáveis com PIS/COFINS",
       "tributos": [
-        { "tributo": "PIS/COFINS", "aliquota": 0.0925, "incideSobre": ["mercadoria", "servico"], "estimativa": false },
-        { "tributo": "ICMS", "aliquota": 0.18, "incideSobre": ["mercadoria"], "estimativa": true },
-        { "tributo": "ISS", "aliquota": 0.03, "incideSobre": ["servico"], "estimativa": true },
-        { "tributo": "CBS", "aliquota": 0.009, "incideSobre": ["mercadoria", "servico"], "compensavelCom": "PIS/COFINS", "estimativa": false },
-        { "tributo": "IBS", "aliquota": 0.001, "incideSobre": ["mercadoria", "servico"], "compensavelCom": "PIS/COFINS", "estimativa": false }
+        {
+          "tributo": "PIS/COFINS",
+          "aliquota": 0.0925,
+          "incideSobre": [
+            "mercadoria",
+            "servico"
+          ],
+          "estimativa": false
+        },
+        {
+          "tributo": "ICMS",
+          "aliquota": 0.18,
+          "incideSobre": [
+            "mercadoria"
+          ],
+          "estimativa": true
+        },
+        {
+          "tributo": "ISS",
+          "aliquota": 0.03,
+          "incideSobre": [
+            "servico"
+          ],
+          "estimativa": true
+        },
+        {
+          "tributo": "CBS",
+          "aliquota": 0.009,
+          "incideSobre": [
+            "mercadoria",
+            "servico"
+          ],
+          "compensavelCom": "PIS/COFINS",
+          "estimativa": false,
+          "fonte": "Piloto RTC dados abertos (banco V0038), consulta com data=2026-01-15"
+        },
+        {
+          "tributo": "IBS",
+          "aliquota": 0.001,
+          "incideSobre": [
+            "mercadoria",
+            "servico"
+          ],
+          "compensavelCom": "PIS/COFINS",
+          "estimativa": false,
+          "fonte": "Piloto RTC dados abertos (banco V0038), consulta com data=2026-01-15"
+        }
       ]
     },
     "2027": {
       "fase": "CBS integral substitui PIS/COFINS (com redução de 0,1 p.p.); IPI zerado exceto ZFM",
       "tributos": [
-        { "tributo": "CBS", "aliquota": 0.087, "incideSobre": ["mercadoria", "servico"], "estimativa": true },
-        { "tributo": "IBS", "aliquota": 0.001, "incideSobre": ["mercadoria", "servico"], "estimativa": false },
-        { "tributo": "ICMS", "aliquota": 0.18, "incideSobre": ["mercadoria"], "estimativa": true },
-        { "tributo": "ISS", "aliquota": 0.03, "incideSobre": ["servico"], "estimativa": true }
+        {
+          "tributo": "CBS",
+          "aliquota": 0.084,
+          "incideSobre": [
+            "mercadoria",
+            "servico"
+          ],
+          "estimativa": true,
+          "fonte": "Piloto RTC dados abertos (banco V0038), consulta com data=2027-01-15"
+        },
+        {
+          "tributo": "IBS",
+          "aliquota": 0.001,
+          "incideSobre": [
+            "mercadoria",
+            "servico"
+          ],
+          "estimativa": false,
+          "fonte": "Piloto RTC dados abertos (banco V0038), consulta com data=2027-01-15"
+        },
+        {
+          "tributo": "ICMS",
+          "aliquota": 0.18,
+          "incideSobre": [
+            "mercadoria"
+          ],
+          "estimativa": true
+        },
+        {
+          "tributo": "ISS",
+          "aliquota": 0.03,
+          "incideSobre": [
+            "servico"
+          ],
+          "estimativa": true
+        }
       ]
     },
     "2028": {
       "fase": "Igual a 2027",
       "tributos": [
-        { "tributo": "CBS", "aliquota": 0.087, "incideSobre": ["mercadoria", "servico"], "estimativa": true },
-        { "tributo": "IBS", "aliquota": 0.001, "incideSobre": ["mercadoria", "servico"], "estimativa": false },
-        { "tributo": "ICMS", "aliquota": 0.18, "incideSobre": ["mercadoria"], "estimativa": true },
-        { "tributo": "ISS", "aliquota": 0.03, "incideSobre": ["servico"], "estimativa": true }
+        {
+          "tributo": "CBS",
+          "aliquota": 0.084,
+          "incideSobre": [
+            "mercadoria",
+            "servico"
+          ],
+          "estimativa": true,
+          "fonte": "Piloto RTC dados abertos (banco V0038), consulta com data=2028-01-15"
+        },
+        {
+          "tributo": "IBS",
+          "aliquota": 0.001,
+          "incideSobre": [
+            "mercadoria",
+            "servico"
+          ],
+          "estimativa": false,
+          "fonte": "Piloto RTC dados abertos (banco V0038), consulta com data=2028-01-15"
+        },
+        {
+          "tributo": "ICMS",
+          "aliquota": 0.18,
+          "incideSobre": [
+            "mercadoria"
+          ],
+          "estimativa": true
+        },
+        {
+          "tributo": "ISS",
+          "aliquota": 0.03,
+          "incideSobre": [
+            "servico"
+          ],
+          "estimativa": true
+        }
       ]
     },
     "2029": {
       "fase": "Transição: ICMS/ISS a 90%; IBS em ~10% da referência",
       "tributos": [
-        { "tributo": "CBS", "aliquota": 0.088, "incideSobre": ["mercadoria", "servico"], "estimativa": true },
-        { "tributo": "IBS", "aliquota": 0.0177, "incideSobre": ["mercadoria", "servico"], "estimativa": true },
-        { "tributo": "ICMS", "aliquota": 0.162, "incideSobre": ["mercadoria"], "estimativa": true },
-        { "tributo": "ISS", "aliquota": 0.027, "incideSobre": ["servico"], "estimativa": true }
+        {
+          "tributo": "CBS",
+          "aliquota": 0.085,
+          "incideSobre": [
+            "mercadoria",
+            "servico"
+          ],
+          "estimativa": true,
+          "fonte": "Piloto RTC dados abertos (banco V0038), consulta com data=2029-01-15"
+        },
+        {
+          "tributo": "IBS",
+          "aliquota": 0.0185,
+          "incideSobre": [
+            "mercadoria",
+            "servico"
+          ],
+          "estimativa": true,
+          "fonte": "Piloto RTC dados abertos (banco V0038), consulta com data=2029-01-15"
+        },
+        {
+          "tributo": "ICMS",
+          "aliquota": 0.162,
+          "incideSobre": [
+            "mercadoria"
+          ],
+          "estimativa": true
+        },
+        {
+          "tributo": "ISS",
+          "aliquota": 0.027,
+          "incideSobre": [
+            "servico"
+          ],
+          "estimativa": true
+        }
       ]
     },
     "2030": {
       "fase": "Transição: ICMS/ISS a 80%; IBS em ~20% da referência",
       "tributos": [
-        { "tributo": "CBS", "aliquota": 0.088, "incideSobre": ["mercadoria", "servico"], "estimativa": true },
-        { "tributo": "IBS", "aliquota": 0.0354, "incideSobre": ["mercadoria", "servico"], "estimativa": true },
-        { "tributo": "ICMS", "aliquota": 0.144, "incideSobre": ["mercadoria"], "estimativa": true },
-        { "tributo": "ISS", "aliquota": 0.024, "incideSobre": ["servico"], "estimativa": true }
+        {
+          "tributo": "CBS",
+          "aliquota": 0.085,
+          "incideSobre": [
+            "mercadoria",
+            "servico"
+          ],
+          "estimativa": true,
+          "fonte": "Piloto RTC dados abertos (banco V0038), consulta com data=2030-01-15"
+        },
+        {
+          "tributo": "IBS",
+          "aliquota": 0.037,
+          "incideSobre": [
+            "mercadoria",
+            "servico"
+          ],
+          "estimativa": true,
+          "fonte": "Piloto RTC dados abertos (banco V0038), consulta com data=2030-01-15"
+        },
+        {
+          "tributo": "ICMS",
+          "aliquota": 0.144,
+          "incideSobre": [
+            "mercadoria"
+          ],
+          "estimativa": true
+        },
+        {
+          "tributo": "ISS",
+          "aliquota": 0.024,
+          "incideSobre": [
+            "servico"
+          ],
+          "estimativa": true
+        }
       ]
     },
     "2031": {
       "fase": "Transição: ICMS/ISS a 70%; IBS em ~30% da referência",
       "tributos": [
-        { "tributo": "CBS", "aliquota": 0.088, "incideSobre": ["mercadoria", "servico"], "estimativa": true },
-        { "tributo": "IBS", "aliquota": 0.0531, "incideSobre": ["mercadoria", "servico"], "estimativa": true },
-        { "tributo": "ICMS", "aliquota": 0.126, "incideSobre": ["mercadoria"], "estimativa": true },
-        { "tributo": "ISS", "aliquota": 0.021, "incideSobre": ["servico"], "estimativa": true }
+        {
+          "tributo": "CBS",
+          "aliquota": 0.085,
+          "incideSobre": [
+            "mercadoria",
+            "servico"
+          ],
+          "estimativa": true,
+          "fonte": "Piloto RTC dados abertos (banco V0038), consulta com data=2031-01-15"
+        },
+        {
+          "tributo": "IBS",
+          "aliquota": 0.0555,
+          "incideSobre": [
+            "mercadoria",
+            "servico"
+          ],
+          "estimativa": true,
+          "fonte": "Piloto RTC dados abertos (banco V0038), consulta com data=2031-01-15"
+        },
+        {
+          "tributo": "ICMS",
+          "aliquota": 0.126,
+          "incideSobre": [
+            "mercadoria"
+          ],
+          "estimativa": true
+        },
+        {
+          "tributo": "ISS",
+          "aliquota": 0.021,
+          "incideSobre": [
+            "servico"
+          ],
+          "estimativa": true
+        }
       ]
     },
     "2032": {
       "fase": "Transição: ICMS/ISS a 60%; IBS em ~40% da referência",
       "tributos": [
-        { "tributo": "CBS", "aliquota": 0.088, "incideSobre": ["mercadoria", "servico"], "estimativa": true },
-        { "tributo": "IBS", "aliquota": 0.0708, "incideSobre": ["mercadoria", "servico"], "estimativa": true },
-        { "tributo": "ICMS", "aliquota": 0.108, "incideSobre": ["mercadoria"], "estimativa": true },
-        { "tributo": "ISS", "aliquota": 0.018, "incideSobre": ["servico"], "estimativa": true }
+        {
+          "tributo": "CBS",
+          "aliquota": 0.085,
+          "incideSobre": [
+            "mercadoria",
+            "servico"
+          ],
+          "estimativa": true,
+          "fonte": "Piloto RTC dados abertos (banco V0038), consulta com data=2032-01-15"
+        },
+        {
+          "tributo": "IBS",
+          "aliquota": 0.074,
+          "incideSobre": [
+            "mercadoria",
+            "servico"
+          ],
+          "estimativa": true,
+          "fonte": "Piloto RTC dados abertos (banco V0038), consulta com data=2032-01-15"
+        },
+        {
+          "tributo": "ICMS",
+          "aliquota": 0.108,
+          "incideSobre": [
+            "mercadoria"
+          ],
+          "estimativa": true
+        },
+        {
+          "tributo": "ISS",
+          "aliquota": 0.018,
+          "incideSobre": [
+            "servico"
+          ],
+          "estimativa": true
+        }
       ]
     },
     "2033": {
       "fase": "Sistema pleno: apenas CBS + IBS; ICMS e ISS extintos",
       "tributos": [
-        { "tributo": "CBS", "aliquota": 0.088, "incideSobre": ["mercadoria", "servico"], "estimativa": true },
-        { "tributo": "IBS", "aliquota": 0.177, "incideSobre": ["mercadoria", "servico"], "estimativa": true }
+        {
+          "tributo": "CBS",
+          "aliquota": 0.085,
+          "incideSobre": [
+            "mercadoria",
+            "servico"
+          ],
+          "estimativa": true,
+          "fonte": "Piloto RTC dados abertos (banco V0038), consulta com data=2033-01-15"
+        },
+        {
+          "tributo": "IBS",
+          "aliquota": 0.185,
+          "incideSobre": [
+            "mercadoria",
+            "servico"
+          ],
+          "estimativa": true,
+          "fonte": "Piloto RTC dados abertos (banco V0038), consulta com data=2033-01-15"
+        }
       ]
     }
+  },
+  "fonteOficial": {
+    "servico": "Calculadora da Reforma Tributária do Consumo (Piloto RTC) — Receita Federal",
+    "url": "https://piloto-cbs.tributos.gov.br/servico/calculadora-consumo/",
+    "versaoApp": "1.2.3-5d77ba9e",
+    "versaoDb": "V0038",
+    "dataVersaoDb": "2026-06-26",
+    "consultadoEm": "2026-07-07",
+    "amostraIbs": "UF 35 (SP) + município 3550308 (São Paulo) — alíquotas padrão/de referência"
   }
 }

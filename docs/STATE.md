@@ -1,10 +1,10 @@
 # STATE.md — estado atual do projeto
 
-> Snapshot sobrescrito a cada sessão. Histórico em `docs/logs/`. Última atualização: **2026-07-06** (log `2026-07-06-06`).
+> Snapshot sobrescrito a cada sessão. Histórico em `docs/logs/`. Última atualização: **2026-07-07** (log `2026-07-07-01`).
 >
 > **Git**: remote `origin` = github.com/AugustoNeon/inteligencia-tributaria (push autorizado; fazer commits frequentes + push sem perguntar). **Sempre mostrar http://localhost:5173 ao usuário quando o dev server estiver rodando.**
 >
-> **TL;DR do estado agora**: o site funciona e mostra dois números — mas **`config/tax_rates.json` ainda tem as alíquotas antigas (estimativas minhas)**. O script `npm run atualizar-aliquotas` e os testes de ouro (ADR-0005) foram **construídos mas nunca rodaram com sucesso** (WAF da Receita bloqueou todas as tentativas). Nenhum número visível no simulador/guia mudou por causa disso ainda. Ver seção "Integração com a calculadora oficial" abaixo antes de assumir que os dados estão sincronizados.
+> **TL;DR do estado agora**: `npm run atualizar-aliquotas` **rodou com sucesso** nesta sessão (WAF liberou) — `config/tax_rates.json` já tem os valores **oficiais** do Piloto RTC (CBS 8,4→8,5%, IBS até 18,5%, total pleno 27%), e isso é **efeito real**: simulador e guia já mostram os números novos, verificado ao vivo no navegador. Textos em `config/guia.json` e `DOMAIN.md` foram atualizados junto. Único ponto pendente: os **testes de ouro** (`CalculadoraVsOficial.test.ts`) seguem "skipped" porque o mesmo WAF bloqueou de novo minutos depois (rajada de chamadas do próprio script) — não é bloqueante, só falta rodar essa suíte numa janela sem bloqueio para validação automática ponta a ponta.
 
 ## O que existe
 
@@ -40,12 +40,12 @@ Motor: cálculo "por fora", sem créditos, sem regimes diferenciados, sem IS, IC
 
 ## Integração com a calculadora oficial (ADR-0005)
 
-- `npm run atualizar-aliquotas` — sincroniza CBS/IBS do config com os dados abertos do Piloto RTC (Receita), com carimbo de fonte/versão. **⚠ PENDENTE DE PRIMEIRA EXECUÇÃO**: o WAF bloqueou temporariamente este IP após as sondagens da sessão 06. Valores oficiais já observados: CBS plena 8,5% (8,4% em 2027–28), IBS pleno 18,5%, total 27% — nosso config ainda tem as estimativas antigas (8,8/17,7/26,5). Ao rodar: revisar diff, atualizar expectativa 2033 dos testes de integração (27000 centavos p/ R$ 1.000) e os números citados em `config/guia.json` e `DOMAIN.md` §3.
-- Testes de ouro em `src/calculo/validacao/` — comparam o motor com o cálculo oficial; pulam sozinhos quando a API está inacessível (mostram "skipped" no `npm test`).
+- `npm run atualizar-aliquotas` — sincroniza CBS/IBS do config com os dados abertos do Piloto RTC (Receita), com carimbo de fonte/versão. **✅ JÁ RODOU COM SUCESSO** (2026-07-07): `config/tax_rates.json` reflete os valores oficiais (CBS 8,4% em 2027–28 → 8,5% pleno; IBS linear até 18,5%; total pleno 27%). Diff revisado, teste de integração e textos de `config/guia.json`/`DOMAIN.md` §3–4 já atualizados para os novos números.
+- Testes de ouro em `src/calculo/validacao/` — comparam o motor com o cálculo oficial; pulam sozinhos quando a API está inacessível (mostram "skipped" no `npm test`). **Ainda não rodaram com sucesso**: o WAF bloqueia de novo logo após uma rajada de chamadas (o próprio script de sync já consome a "cota"). Não é bloqueante — os valores foram conferidos manualmente — mas falta uma execução limpa para validação automática.
 
 ## Próximos passos sugeridos
 
-1. **Rodar `npm run atualizar-aliquotas`** (desta ou de outra rede) e concluir a atualização de números (ver seção acima).
+1. Rodar `CalculadoraVsOficial.test.ts` numa janela sem bloqueio de WAF (ideal: sozinho, sem rodar o script de sync antes) para validação automática ponta a ponta.
 2. Regimes diferenciados no motor usando cClassTrib/NCM dos dados abertos oficiais.
 3. Validar o feed da Câmara numa rede sem proxy corporativo.
 4. Parser de NF-e (XML) como adapter de entrada; `/impeccable critique` nas duas páginas; publicar.
