@@ -3,6 +3,8 @@
 > Snapshot sobrescrito a cada sessão. Histórico em `docs/logs/`. Última atualização: **2026-07-06** (log `2026-07-06-06`).
 >
 > **Git**: remote `origin` = github.com/AugustoNeon/inteligencia-tributaria (push autorizado; fazer commits frequentes + push sem perguntar). **Sempre mostrar http://localhost:5173 ao usuário quando o dev server estiver rodando.**
+>
+> **TL;DR do estado agora**: o site funciona e mostra dois números — mas **`config/tax_rates.json` ainda tem as alíquotas antigas (estimativas minhas)**. O script `npm run atualizar-aliquotas` e os testes de ouro (ADR-0005) foram **construídos mas nunca rodaram com sucesso** (WAF da Receita bloqueou todas as tentativas). Nenhum número visível no simulador/guia mudou por causa disso ainda. Ver seção "Integração com a calculadora oficial" abaixo antes de assumir que os dados estão sincronizados.
 
 ## O que existe
 
