@@ -25,3 +25,17 @@ export class ArquivoDeAliquotasInvalidoError extends Error {
     this.name = 'ArquivoDeAliquotasInvalidoError';
   }
 }
+
+export class ArquivoDeRegimesInvalidoError extends Error {
+  constructor(detalhe: string) {
+    super(`Arquivo de regimes tributários inválido: ${detalhe}`);
+    this.name = 'ArquivoDeRegimesInvalidoError';
+  }
+}
+
+export class RegimeDesconhecidoError extends Error {
+  constructor(codigo: string, disponiveis: string[]) {
+    super(`Regime "${codigo}" desconhecido. Códigos disponíveis: ${disponiveis.join(', ')}`);
+    this.name = 'RegimeDesconhecidoError';
+  }
+}

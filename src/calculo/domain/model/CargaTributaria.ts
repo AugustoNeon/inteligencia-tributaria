@@ -3,8 +3,11 @@ import type { TipoOperacao } from './TipoOperacao';
 
 export interface ItemCargaTributaria {
   tributo: string;
+  /** Alíquota de referência nominal do tributo (antes de redução de regime). */
   aliquota: number;
-  /** valor da operação × alíquota, antes de compensações. */
+  /** Fração reduzida pelo regime (0.6 = −60%; 0 = sem redução). */
+  reducao: number;
+  /** valor da operação × alíquota efetiva (já com a redução do regime), antes de compensações. */
   valorBruto: Dinheiro;
   /** Valor efetivamente devido deste tributo, após compensações recebidas. */
   valorDevido: Dinheiro;
@@ -25,4 +28,6 @@ export interface CargaTributaria {
   aliquotaEfetiva: number;
   /** true se qualquer item do cálculo usa alíquota estimada. */
   contemEstimativas: boolean;
+  /** Regime aplicado, quando diferente do padrão (tributação integral). */
+  regime?: { codigo: string; rotulo: string };
 }

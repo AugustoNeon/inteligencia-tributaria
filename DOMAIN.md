@@ -61,6 +61,8 @@ Este cronograma é a lógica central do cálculo. Cada ano tem um estado tribut�
 
 ⚠️ O enquadramento real depende do **NCM** (produto) ou **código de serviço** efetivo. Nunca assumir enquadramento sem o código correto.
 
+**Estado no motor (v0.3):** os percentuais de redução vêm do catálogo oficial de classificações tributárias (**cClassTrib**) do Piloto RTC, versionados em `config/regimes_tributarios.json` (seleção curada de 8 categorias comuns; o catálogo oficial tem 161). O usuário escolhe a categoria no simulador e a redução incide **apenas sobre CBS/IBS** — o sistema antigo (ICMS/ISS/PIS-COFINS) mantém alíquotas modais, então o efeito pleno das reduções só aparece de 2033 em diante (sistema puro). A redução **não** se aplica em 2026 (novos tributos são neutros/compensáveis — invariante 6.4). Pequeno produtor rural e Simples/MEI ainda não modelados.
+
 ## 6. Regras invariantes (constraints que o código NUNCA deve violar)
 
 1. Alíquota nunca é negativa.
@@ -74,7 +76,9 @@ Este cronograma é a lógica central do cálculo. Cada ano tem um estado tribut�
 
 O serviço `CalculadoraCargaTributaria` (`src/calculo/domain/services/`) implementa: filtragem de tributos por tipo de operação (`mercadoria`/`servico`), valor bruto = valor × alíquota (centavos inteiros), compensação de 2026 (CBS/IBS abatem PIS/COFINS, piso zero — respeitando a invariante 4), total e alíquota efetiva, propagação da flag `estimativa`.
 
-**Simplificações conhecidas da v0 (dívida de domínio, não bug):** cálculo "por fora" (ICMS real é "por dentro"); sem créditos de não cumulatividade; sem regimes diferenciados da seção 5 (cesta básica, reduções de 60%/30%, Simples); sem Imposto Seletivo; ICMS/ISS com alíquotas modais únicas (18%/3%); IPI ignorado. Cada refinamento é um passo do roadmap.
+**Simplificações conhecidas da v0 (dívida de domínio, não bug):** cálculo "por fora" (ICMS real é "por dentro"); sem créditos de não cumulatividade; sem Imposto Seletivo; ICMS/ISS com alíquotas modais únicas (18%/3%); IPI ignorado. Cada refinamento é um passo do roadmap.
+
+**Já implementado na v0.3:** regimes diferenciados da seção 5 (cesta básica zero, reduções de 60%/30%) via catálogo oficial cClassTrib, incidindo sobre CBS/IBS. Ainda de fora: reduções sobre o sistema antigo, Simples/MEI, produtor rural.
 
 ## 8. Fontes oficiais (para grounding da IA e atualização do config)
 

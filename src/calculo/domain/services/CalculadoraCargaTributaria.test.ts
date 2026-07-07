@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import type { CronogramaAno } from '../model/CronogramaAno';
 import { Dinheiro } from '../model/Dinheiro';
+import type { RegimeTributario } from '../model/RegimeTributario';
 import { CalculadoraCargaTributaria } from './CalculadoraCargaTributaria';
 
 const calculadora = new CalculadoraCargaTributaria();
@@ -69,6 +70,45 @@ describe('CalculadoraCargaTributaria', () => {
     const alvo = carga.itens.find((i) => i.tributo === 'ALVO')!;
     expect(alvo.valorDevido.centavos).toBe(0);
     expect(carga.total.centavos).toBe(5000); // só o tributo GRANDE
+  });
+
+  const reducao60: RegimeTributario = {
+    codigo: '200029',
+    rotulo: 'Serviços de saúde',
+    descricao: 'teste',
+    aplicaA: ['mercadoria', 'servico'],
+    reducao: { CBS: 0.6, IBS: 0.6 },
+  };
+
+  const aliquotaZero: RegimeTributario = {
+    codigo: '200003',
+    rotulo: 'Cesta básica nacional',
+    descricao: 'teste',
+    aplicaA: ['mercadoria'],
+    reducao: { CBS: 1, IBS: 1 },
+  };
+
+  it('regime de -60% reduz CBS/IBS no sistema pleno de 2033', () => {
+    const carga = calculadora.calcular(Dinheiro.deReais(1000), 'mercadoria', sistemaPleno2033, reducao60);
+    const porTributo = Object.fromEntries(carga.itens.map((i) => [i.tributo, i]));
+    // 100000 × 0.088 × 0.4 = 3520; 100000 × 0.177 × 0.4 = 7080
+    expect(porTributo['CBS'].valorDevido.centavos).toBe(3520);
+    expect(porTributo['IBS'].valorDevido.centavos).toBe(7080);
+    expect(porTributo['CBS'].reducao).toBe(0.6);
+    expect(carga.total.centavos).toBe(10600);
+    expect(carga.regime).toEqual({ codigo: '200029', rotulo: 'Serviços de saúde' });
+  });
+
+  it('alíquota zero (cesta básica) zera CBS/IBS no sistema pleno', () => {
+    const carga = calculadora.calcular(Dinheiro.deReais(1000), 'mercadoria', sistemaPleno2033, aliquotaZero);
+    expect(carga.total.centavos).toBe(0);
+  });
+
+  it('em 2026 o regime não altera a carga (novos tributos são neutros/compensáveis)', () => {
+    const semRegime = calculadora.calcular(Dinheiro.deReais(1000), 'mercadoria', anoTeste2026);
+    const comRegime = calculadora.calcular(Dinheiro.deReais(1000), 'mercadoria', anoTeste2026, reducao60);
+    expect(comRegime.total.centavos).toBe(semRegime.total.centavos);
+    expect(comRegime.total.centavos).toBe(27250);
   });
 
   it('operação de valor zero tem carga zero e alíquota efetiva zero', () => {

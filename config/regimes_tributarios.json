@@ -1,0 +1,78 @@
+{
+  "versao": "1.0.0",
+  "atualizadoEm": "2026-07-07",
+  "fonteOficial": {
+    "servico": "Calculadora da Reforma Tributária do Consumo (Piloto RTC) — Receita Federal",
+    "catalogo": "Classificações tributárias (cClassTrib) CBS/IBS — dados abertos",
+    "banco": "V0038",
+    "url": "https://piloto-cbs.tributos.gov.br/servico/calculadora-consumo/api/calculadora/dados-abertos/classificacoes-tributarias/cbs-ibs",
+    "consultadoEm": "2026-07-07",
+    "obs": "Os percentuais de redução vêm do catálogo oficial cClassTrib. Esta é uma seleção CURADA das categorias de maior interesse ao público — o catálogo completo tem 161 classificações. O enquadramento real de uma operação depende do NCM (produto) ou NBS (serviço) do item (ver DOMAIN.md §5). 'reducao' é fração: 0.6 = alíquota reduzida em 60%; 1 = alíquota zero."
+  },
+  "regimes": [
+    {
+      "codigo": "000001",
+      "rotulo": "Tributação integral (padrão)",
+      "descricao": "Situação padrão: a operação é tributada integralmente por CBS e IBS. Vale para a maioria dos bens e serviços.",
+      "aplicaA": ["mercadoria", "servico"],
+      "reducao": { "CBS": 0, "IBS": 0 },
+      "padrao": true
+    },
+    {
+      "codigo": "200003",
+      "rotulo": "Cesta básica nacional",
+      "descricao": "Alimentos da Cesta Básica Nacional (Anexo I da LC 214/2025): alíquota zero de CBS e IBS.",
+      "aplicaA": ["mercadoria"],
+      "reducao": { "CBS": 1, "IBS": 1 },
+      "fonte": "Piloto RTC — cClassTrib 200003 (banco V0038)"
+    },
+    {
+      "codigo": "200034",
+      "rotulo": "Outros alimentos (fora da cesta básica)",
+      "descricao": "Alimentos destinados ao consumo humano do Anexo VII da LC 214/2025: alíquota reduzida em 60%.",
+      "aplicaA": ["mercadoria"],
+      "reducao": { "CBS": 0.6, "IBS": 0.6 },
+      "fonte": "Piloto RTC — cClassTrib 200034 (banco V0038)"
+    },
+    {
+      "codigo": "200032",
+      "rotulo": "Medicamentos (regra geral)",
+      "descricao": "Medicamentos registrados na Anvisa, regra geral: alíquota reduzida em 60%. Parte dos medicamentos (doenças específicas) tem alíquota zero — o enquadramento depende do produto.",
+      "aplicaA": ["mercadoria"],
+      "reducao": { "CBS": 0.6, "IBS": 0.6 },
+      "fonte": "Piloto RTC — cClassTrib 200032 (banco V0038)"
+    },
+    {
+      "codigo": "200035",
+      "rotulo": "Higiene pessoal e limpeza",
+      "descricao": "Produtos de higiene pessoal e limpeza do Anexo VIII da LC 214/2025: alíquota reduzida em 60%.",
+      "aplicaA": ["mercadoria"],
+      "reducao": { "CBS": 0.6, "IBS": 0.6 },
+      "fonte": "Piloto RTC — cClassTrib 200035 (banco V0038)"
+    },
+    {
+      "codigo": "200029",
+      "rotulo": "Serviços de saúde",
+      "descricao": "Serviços de saúde humana do Anexo III da LC 214/2025: alíquota reduzida em 60%.",
+      "aplicaA": ["servico"],
+      "reducao": { "CBS": 0.6, "IBS": 0.6 },
+      "fonte": "Piloto RTC — cClassTrib 200029 (banco V0038)"
+    },
+    {
+      "codigo": "200028",
+      "rotulo": "Serviços de educação",
+      "descricao": "Serviços de educação do Anexo II da LC 214/2025: alíquota reduzida em 60%.",
+      "aplicaA": ["servico"],
+      "reducao": { "CBS": 0.6, "IBS": 0.6 },
+      "fonte": "Piloto RTC — cClassTrib 200028 (banco V0038)"
+    },
+    {
+      "codigo": "200052",
+      "rotulo": "Profissional liberal regulamentado",
+      "descricao": "Prestação de serviços de profissões intelectuais de natureza regulamentada: alíquota reduzida em 30%.",
+      "aplicaA": ["servico"],
+      "reducao": { "CBS": 0.3, "IBS": 0.3 },
+      "fonte": "Piloto RTC — cClassTrib 200052 (banco V0038)"
+    }
+  ]
+}

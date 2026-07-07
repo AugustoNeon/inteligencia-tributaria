@@ -1,6 +1,6 @@
 import type { CargaTributaria, ItemCargaTributaria } from '../../calculo/domain/model/CargaTributaria';
 import { explicacaoDoTributo } from '../glossario';
-import { formatarAliquota, formatarCentavos } from '../formato';
+import { formatarAliquota, formatarAliquotaCompacta, formatarCentavos } from '../formato';
 
 interface Props {
   carga: CargaTributaria;
@@ -11,6 +11,11 @@ export function TabelaTributos({ carga }: Props) {
   return (
     <section className="detalhe">
       <h2 className="detalhe__titulo">De onde vem esse número em {carga.ano}</h2>
+      {carga.regime !== undefined && (
+        <p className="detalhe__regime">
+          Categoria <strong>{carga.regime.rotulo}</strong> — CBS/IBS entram com alíquota reduzida.
+        </p>
+      )}
       <table className="detalhe__tabela">
         <thead>
           <tr>
@@ -48,12 +53,19 @@ export function TabelaTributos({ carga }: Props) {
 function LinhaTributo({ item }: { item: ItemCargaTributaria }) {
   const explicacao = explicacaoDoTributo(item.tributo);
   const abatimento = item.valorBruto.centavos - item.valorDevido.centavos;
+  const aliquotaEfetiva = item.aliquota * (1 - item.reducao);
 
   return (
     <tr>
       <td>
         <span className="detalhe__nome">{item.tributo}</span>
         {explicacao !== undefined && <p className="detalhe__explicacao">{explicacao}</p>}
+        {item.reducao > 0 && (
+          <p className="detalhe__reducao">
+            Alíquota reduzida em {formatarAliquotaCompacta(item.reducao)} pela categoria — de{' '}
+            {formatarAliquota(item.aliquota)} para {formatarAliquota(aliquotaEfetiva)}.
+          </p>
+        )}
         {abatimento > 0 && (
           <p className="detalhe__compensacao">
             Já com abatimento de {formatarCentavos(abatimento)} — os novos tributos pagos em 2026
@@ -62,7 +74,7 @@ function LinhaTributo({ item }: { item: ItemCargaTributaria }) {
         )}
       </td>
       <td className="numerico">
-        {formatarAliquota(item.aliquota)}
+        {formatarAliquota(aliquotaEfetiva)}
         {item.estimativa ? '*' : ''}
       </td>
       <td className="numerico">{formatarCentavos(item.valorDevido.centavos)}</td>
