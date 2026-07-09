@@ -242,10 +242,32 @@ a {
 /* Local da operação: mesmo padrão visual do seletor de regime. */
 .controles--local {
   margin-top: 1.25rem;
+  /* Alinha pelos rótulos (topo) — assim os selects de UF e município ficam
+     na mesma linha mesmo quando as notas abaixo têm alturas diferentes. */
+  align-items: flex-start;
+  /* Gap menor que o padrão para os três campos (UF, município, manual)
+     caberem na mesma linha na coluna do simulador. */
+  gap: 1.25rem 1.75rem;
 }
 
 .campo-local {
-  min-width: 16rem;
+  flex: 1 1 14rem;
+  min-width: 12rem;
+  max-width: 20rem;
+}
+
+.campo-local--manual {
+  flex: 0 1 11rem;
+  min-width: 9rem;
+}
+
+.campo-local .campo-local__nota {
+  max-width: none; /* acompanha a largura da coluna, não estoura a linha */
+}
+
+/* Controle desabilitado quando a alíquota manual assume o comando. */
+.campo-local__moldura:has(select:disabled) {
+  opacity: 0.5;
 }
 
 .campo-local__moldura {

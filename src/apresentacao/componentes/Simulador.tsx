@@ -11,7 +11,7 @@ import {
   simularTodosOsAnos,
   type SelecaoLocal,
 } from '../simulacao';
-import { CampoLocal, type ModoLocal } from './CampoLocal';
+import { CampoLocal } from './CampoLocal';
 import { CampoOperacao } from './CampoOperacao';
 import { LinhaDoTempo } from './LinhaDoTempo';
 import { Resposta } from './Resposta';
@@ -26,14 +26,17 @@ export function Simulador() {
   const [tipo, setTipo] = useState<TipoOperacao>('mercadoria');
   const [regimeCodigo, setRegimeCodigo] = useState(REGIME_PADRAO.codigo);
   const [ano, setAno] = useState(ANO_INICIAL);
-  const [modoLocal, setModoLocal] = useState<ModoLocal>('referencia');
   const [siglaUf, setSiglaUf] = useState('');
   const [municipio, setMunicipio] = useState<'capital' | 'outro'>('capital');
-  const [textoIbsManual, setTextoIbsManual] = useState('18,5');
+  const [textoIbsManual, setTextoIbsManual] = useState('');
 
   const valorInvalido = textoParaCentavos(textoValor) === null;
+
+  // A alíquota manual, quando preenchida e válida, tem precedência sobre o local.
+  const manualPreenchido = textoIbsManual.trim() !== '';
   const fracaoIbsManual = textoParaFracaoPercentual(textoIbsManual);
-  const ibsManualInvalido = modoLocal === 'manual' && fracaoIbsManual === null;
+  const manualAtivo = fracaoIbsManual !== null;
+  const ibsManualInvalido = manualPreenchido && fracaoIbsManual === null;
 
   const regimesDisponiveis = useMemo(() => regimesDe(tipo), [tipo]);
   const regime = useMemo(
@@ -42,10 +45,10 @@ export function Simulador() {
   );
 
   const selecaoLocal: SelecaoLocal = useMemo(() => {
-    if (modoLocal === 'local' && siglaUf !== '') return { modo: 'local', siglaUf, municipio };
-    if (modoLocal === 'manual' && fracaoIbsManual !== null) return { modo: 'manual', fracaoPlena: fracaoIbsManual };
+    if (fracaoIbsManual !== null) return { modo: 'manual', fracaoPlena: fracaoIbsManual };
+    if (siglaUf !== '') return { modo: 'local', siglaUf, municipio };
     return { modo: 'referencia' };
-  }, [modoLocal, siglaUf, municipio, fracaoIbsManual]);
+  }, [fracaoIbsManual, siglaUf, municipio]);
 
   const ajusteIbs = useMemo(() => ajusteIbsDaSelecao(selecaoLocal), [selecaoLocal]);
 
@@ -55,15 +58,15 @@ export function Simulador() {
   );
 
   const notaIbs = useMemo(() => {
+    if (selecaoLocal.modo === 'manual') {
+      return `IBS pleno de ${textoIbsManual.trim()}% informado por você — não é dado oficial deste site; a transição segue o escalonamento de referência.`;
+    }
     if (selecaoLocal.modo === 'local') {
       const uf = UFS_LOCAIS.find((u) => u.sigla === selecaoLocal.siglaUf);
       if (uf === undefined || ajusteIbs === undefined) return undefined;
       return selecaoLocal.municipio === 'capital' && uf.capital !== undefined
         ? `IBS de ${uf.capital.nome}/${uf.sigla} — dados abertos oficiais (Piloto RTC).`
         : `IBS estimado para municípios de ${uf.sigla} fora do catálogo: parte estadual oficial + referência municipal nacional.`;
-    }
-    if (selecaoLocal.modo === 'manual') {
-      return `IBS pleno de ${textoIbsManual.trim()}% informado por você — não é dado oficial deste site; a transição segue o escalonamento de referência.`;
     }
     return undefined;
   }, [selecaoLocal, ajusteIbs, textoIbsManual]);
@@ -82,18 +85,10 @@ export function Simulador() {
     }
   }
 
-  function aoMudarModoOuUf(valor: string) {
-    if (valor === '') {
-      setModoLocal('referencia');
-      setSiglaUf('');
-    } else if (valor === '@manual') {
-      setModoLocal('manual');
-    } else {
-      setModoLocal('local');
-      setSiglaUf(valor);
-      const uf = UFS_LOCAIS.find((u) => u.sigla === valor);
-      setMunicipio(uf?.capital !== undefined ? 'capital' : 'outro');
-    }
+  function aoMudarUf(sigla: string) {
+    setSiglaUf(sigla);
+    const uf = UFS_LOCAIS.find((u) => u.sigla === sigla);
+    setMunicipio(uf?.capital !== undefined ? 'capital' : 'outro');
   }
 
   return (
@@ -109,13 +104,13 @@ export function Simulador() {
         aoMudarRegime={setRegimeCodigo}
       />
       <CampoLocal
-        modo={modoLocal}
         siglaUf={siglaUf}
         municipio={municipio}
         textoIbsManual={textoIbsManual}
         ibsManualInvalido={ibsManualInvalido}
+        manualAtivo={manualAtivo}
         ufs={UFS_LOCAIS}
-        aoMudarModoOuUf={aoMudarModoOuUf}
+        aoMudarUf={aoMudarUf}
         aoMudarMunicipio={setMunicipio}
         aoMudarIbsManual={setTextoIbsManual}
       />

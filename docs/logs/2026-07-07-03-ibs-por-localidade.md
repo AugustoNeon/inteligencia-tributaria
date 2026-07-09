@@ -28,6 +28,12 @@ Alterados: `erros.ts` (4 erros novos), `simulacao.ts` (SelecaoLocal + ajuste), `
 - **Dado manual ≠ dado oficial**: valor do usuário força `estimativa: true` e exibe nota de procedência própria — o selo de fonte oficial do site não o cobre.
 - Sem novo ADR: mesmos padrões de ADR-0001/0005 (config versionado, sync dev-only, motor puro).
 
+## Refinamento de UX (mesma sessão, pós-feedback)
+
+- **Campo manual sempre visível** como coluna própria ("Ou informe o IBS %"), não mais escondido como última opção do dropdown — usuários não descobriam a opção. Começa vazio (placeholder `ex.: 18,5`); quando preenchido com valor válido, **assume o comando** (precedência sobre o local) e desabilita/esmaece os selects de UF/município, com nota "Substituído pela alíquota que você informou →". Vazio → usa o local; inválido → erro e degrada para o local.
+- **Alinhamento corrigido**: a linha do local passou a `align-items: flex-start` (alinhava pelos rodapés das notas, de alturas diferentes; agora alinha pelos rótulos/molduras — UF, município e manual na mesma linha, molduras no mesmo topo). Colunas com `flex` + gap menor para os três caberem na coluna de 62rem; empilham no mobile sem overflow.
+- Teste novo `formato.test.ts` para `textoParaFracaoPercentual` (vírgula/ponto/%, vazio→null, fora de [0,100)→null). Verificado no navegador: precedência, desabilitação, volta ao limpar, erro no inválido, mobile 375px. **48 testes verdes.**
+
 ## Próximos passos
 
 1. **Completar `npm run atualizar-ibs-locais`** (retomável) até cobrir 27 UFs + 27 capitais × 2029–2033.
