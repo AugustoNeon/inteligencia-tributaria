@@ -4,10 +4,12 @@ import { formatarAliquota, formatarAliquotaCompacta, formatarCentavos } from '..
 
 interface Props {
   carga: CargaTributaria;
+  /** Procedência do IBS quando um local/valor manual está aplicado (texto da apresentação). */
+  notaIbs?: string;
 }
 
 /** Nível 2: de onde vem o número, tributo por tributo — para quem quer o detalhe. */
-export function TabelaTributos({ carga }: Props) {
+export function TabelaTributos({ carga, notaIbs }: Props) {
   return (
     <section className="detalhe">
       <h2 className="detalhe__titulo">De onde vem esse número em {carga.ano}</h2>
@@ -16,6 +18,7 @@ export function TabelaTributos({ carga }: Props) {
           Categoria <strong>{carga.regime.rotulo}</strong> — CBS/IBS entram com alíquota reduzida.
         </p>
       )}
+      {notaIbs !== undefined && <p className="detalhe__regime">{notaIbs}</p>}
       <table className="detalhe__tabela">
         <thead>
           <tr>

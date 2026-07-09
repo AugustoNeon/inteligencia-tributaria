@@ -80,6 +80,8 @@ O serviço `CalculadoraCargaTributaria` (`src/calculo/domain/services/`) impleme
 
 **Já implementado na v0.3:** regimes diferenciados da seção 5 (cesta básica zero, reduções de 60%/30%) via catálogo oficial cClassTrib, incidindo sobre CBS/IBS. Ainda de fora: reduções sobre o sistema antigo, Simples/MEI, produtor rural.
 
+**Já implementado na v0.4 — IBS por localidade:** o simulador aceita UF/capital (catálogo sincronizado dos dados abertos oficiais em `config/ibs_locais.json`, soma parte estadual + municipal), fallback para municípios fora do catálogo (parte estadual + referência municipal, marcado estimativa) e **alíquota plena manual** informada pelo usuário (nunca tratada como dado oficial; anos de transição seguem o escalonamento de referência derivado do config). Anos com IBS **fixado em lei** (2026–2028, 0,1% nacional, `estimativa: false`) nunca são ajustados por localidade — vale a invariante 6.4.
+
 ## 8. Fontes oficiais (para grounding da IA e atualização do config)
 
 - Ministério da Fazenda — gov.br/fazenda

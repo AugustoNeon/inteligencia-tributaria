@@ -39,3 +39,24 @@ export class RegimeDesconhecidoError extends Error {
     this.name = 'RegimeDesconhecidoError';
   }
 }
+
+export class ArquivoDeIbsLocaisInvalidoError extends Error {
+  constructor(detalhe: string) {
+    super(`Arquivo de IBS por localidade inválido: ${detalhe}`);
+    this.name = 'ArquivoDeIbsLocaisInvalidoError';
+  }
+}
+
+export class UfDesconhecidaError extends Error {
+  constructor(sigla: string, disponiveis: string[]) {
+    super(`UF "${sigla}" desconhecida. Disponíveis: ${disponiveis.join(', ')}`);
+    this.name = 'UfDesconhecidaError';
+  }
+}
+
+export class AliquotaIbsManualInvalidaError extends Error {
+  constructor(valor: unknown) {
+    super(`Alíquota de IBS manual inválida: ${String(valor)} (esperada fração em [0, 1))`);
+    this.name = 'AliquotaIbsManualInvalidaError';
+  }
+}

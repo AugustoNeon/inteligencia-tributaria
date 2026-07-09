@@ -44,3 +44,15 @@ export function centavosParaTexto(centavos: number): string {
     centavos / 100,
   );
 }
+
+/**
+ * Converte texto de percentual pt-BR ("18,5", "18.5%", "20") em fração (0.185).
+ * Retorna null para entrada não interpretável ou fora de [0%, 100%).
+ */
+export function textoParaFracaoPercentual(texto: string): number | null {
+  const limpo = texto.replace(/[%\s]/g, '').replace(',', '.');
+  if (limpo.length === 0 || !/^\d+(\.\d+)?$/.test(limpo)) return null;
+  const percentual = Number(limpo);
+  if (!Number.isFinite(percentual) || percentual < 0 || percentual >= 100) return null;
+  return percentual / 100;
+}

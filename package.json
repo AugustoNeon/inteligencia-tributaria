@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "atualizar-aliquotas": "node scripts/atualizar-aliquotas.mjs"
+    "atualizar-aliquotas": "node scripts/atualizar-aliquotas.mjs",
+    "atualizar-ibs-locais": "node scripts/atualizar-ibs-locais.mjs"
   },
   "dependencies": {
     "@fontsource-variable/fraunces": "^5.1.0",

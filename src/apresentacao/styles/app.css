@@ -239,6 +239,56 @@ a {
   max-width: 40ch;
 }
 
+/* Local da operação: mesmo padrão visual do seletor de regime. */
+.controles--local {
+  margin-top: 1.25rem;
+}
+
+.campo-local {
+  min-width: 16rem;
+}
+
+.campo-local__moldura {
+  border: 1px solid var(--superficie-borda);
+  border-radius: var(--raio-md);
+  background: var(--branco);
+  transition: border-color var(--transicao);
+}
+
+.campo-local__moldura:focus-within {
+  border-color: var(--terracota);
+  outline: 2px solid var(--terracota);
+  outline-offset: 1px;
+}
+
+.campo-local__select {
+  width: 100%;
+  border: 0;
+  border-radius: var(--raio-md);
+  padding: 0.75rem 0.875rem;
+  font-family: var(--fonte-corpo);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--tinta);
+  background: transparent;
+  cursor: pointer;
+}
+
+.campo-local__select:focus {
+  outline: none;
+}
+
+.campo-local__nota {
+  margin-top: 0.375rem;
+  font-size: 0.875rem;
+  color: var(--neutro);
+  max-width: 44ch;
+}
+
+.campo-valor__entrada--curta {
+  width: 6ch;
+}
+
 /* ---------- Resposta (nível 1) ---------- */
 
 .resposta {
