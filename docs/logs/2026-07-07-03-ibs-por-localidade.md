@@ -34,6 +34,15 @@ Alterados: `erros.ts` (4 erros novos), `simulacao.ts` (SelecaoLocal + ajuste), `
 - **Alinhamento corrigido**: a linha do local passou a `align-items: flex-start` (alinhava pelos rodapés das notas, de alturas diferentes; agora alinha pelos rótulos/molduras — UF, município e manual na mesma linha, molduras no mesmo topo). Colunas com `flex` + gap menor para os três caberem na coluna de 62rem; empilham no mobile sem overflow.
 - Teste novo `formato.test.ts` para `textoParaFracaoPercentual` (vírgula/ponto/%, vazio→null, fora de [0,100)→null). Verificado no navegador: precedência, desabilitação, volta ao limpar, erro no inválido, mobile 375px. **48 testes verdes.**
 
+### 2ª rodada de UX: o campo mostra o IBS da opção (transparência)
+
+Feedback: em vez de o campo manual ser só um override, ele deve **exibir o IBS pleno (2033) da UF/município selecionado** — assim o usuário *vê* quanto é o IBS daquela opção — e continuar editável.
+
+- Ao escolher UF/município, o campo é **preenchido** com o IBS pleno da localidade (`ibsPlenoDeLocal` em `simulacao.ts`): soma sincronizada oficial quando existe (ex.: AC → 18,5% = 16% UF + 2,5% capital), senão a referência nacional. Começa mostrando a referência (Brasil → 18,5%).
+- `ibsEditado` distingue "valor da localidade" de "valor digitado": enquanto não editado, a simulação usa o **caminho de local** (dados exatos por ano); ao editar, passa ao caminho **manual** (pleno escalonado). Trocar de local descarta a edição e repõe o valor da nova opção. Removido o disable dos selects (agora coexistem).
+- Nota honesta para UF sem dado sincronizado: "Sem alíquota própria de {UF} no banco oficial — usando a referência nacional". Novo formatador `fracaoParaTextoPercentual`.
+- Verificado no navegador: AC (com dado) mostra 18,5% com procedência de Rio Branco; RS (sem dado) mostra 18,5% de referência com a nota; editar → manual; trocar UF descarta a edição; "outro município" repõe; inválido degrada para o local. Mobile ok. **48 testes verdes**, build limpo.
+
 ## Próximos passos
 
 1. **Completar `npm run atualizar-ibs-locais`** (retomável) até cobrir 27 UFs + 27 capitais × 2029–2033.

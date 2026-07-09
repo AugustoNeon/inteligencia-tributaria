@@ -45,6 +45,11 @@ export function centavosParaTexto(centavos: number): string {
   );
 }
 
+/** Formata uma fração como texto de campo de percentual ("0.185" → "18,5"), sem o símbolo %. */
+export function fracaoParaTextoPercentual(fracao: number): string {
+  return new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(fracao * 100);
+}
+
 /**
  * Converte texto de percentual pt-BR ("18,5", "18.5%", "20") em fração (0.185).
  * Retorna null para entrada não interpretável ou fora de [0%, 100%).

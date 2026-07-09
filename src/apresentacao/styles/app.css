@@ -265,11 +265,6 @@ a {
   max-width: none; /* acompanha a largura da coluna, não estoura a linha */
 }
 
-/* Controle desabilitado quando a alíquota manual assume o comando. */
-.campo-local__moldura:has(select:disabled) {
-  opacity: 0.5;
-}
-
 .campo-local__moldura {
   border: 1px solid var(--superficie-borda);
   border-radius: var(--raio-md);

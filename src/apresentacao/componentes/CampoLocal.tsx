@@ -3,27 +3,27 @@ import type { UfLocal } from '../../calculo/domain/model/IbsLocais';
 interface Props {
   siglaUf: string; // '' = Brasil (referência nacional)
   municipio: 'capital' | 'outro';
-  textoIbsManual: string;
-  ibsManualInvalido: boolean;
-  /** true quando a alíquota manual (válida) está no comando, sobrepondo o local. */
-  manualAtivo: boolean;
+  textoIbs: string;
+  ibsInvalido: boolean;
+  /** true quando o usuário digitou um valor próprio (sobrepõe o do local). */
+  ibsEditado: boolean;
   ufs: UfLocal[];
   aoMudarUf: (sigla: string) => void;
   aoMudarMunicipio: (valor: 'capital' | 'outro') => void;
-  aoMudarIbsManual: (texto: string) => void;
+  aoMudarIbs: (texto: string) => void;
 }
 
-/** Onde a operação acontece: referência nacional, UF/capital do catálogo oficial ou IBS manual. */
+/** Onde a operação acontece: UF/capital do catálogo oficial, com o IBS pleno exibido e editável. */
 export function CampoLocal({
   siglaUf,
   municipio,
-  textoIbsManual,
-  ibsManualInvalido,
-  manualAtivo,
+  textoIbs,
+  ibsInvalido,
+  ibsEditado,
   ufs,
   aoMudarUf,
   aoMudarMunicipio,
-  aoMudarIbsManual,
+  aoMudarIbs,
 }: Props) {
   const uf = siglaUf !== '' ? ufs.find((u) => u.sigla === siglaUf) : undefined;
 
@@ -38,7 +38,6 @@ export function CampoLocal({
             id="local-operacao"
             className="campo-local__select"
             value={siglaUf}
-            disabled={manualAtivo}
             onChange={(evento) => aoMudarUf(evento.target.value)}
           >
             <option value="">Brasil — referência nacional</option>
@@ -50,11 +49,9 @@ export function CampoLocal({
           </select>
         </div>
         <p className="campo-local__nota">
-          {manualAtivo
-            ? 'Substituído pela alíquota que você informou →'
-            : uf === undefined
-              ? 'Alíquotas de referência nacionais — estados e municípios podem fixar valores próprios.'
-              : 'O IBS é a soma da parte estadual e da municipal, dos dados abertos oficiais.'}
+          {uf === undefined
+            ? 'Alíquotas de referência nacionais — estados e municípios podem fixar valores próprios.'
+            : 'O IBS é a soma da parte estadual e da municipal, dos dados abertos oficiais.'}
         </p>
       </div>
 
@@ -68,7 +65,6 @@ export function CampoLocal({
               id="municipio-operacao"
               className="campo-local__select"
               value={municipio}
-              disabled={manualAtivo}
               onChange={(evento) => aoMudarMunicipio(evento.target.value as 'capital' | 'outro')}
             >
               {uf.capital !== undefined && <option value="capital">{uf.capital.nome} (capital)</option>}
@@ -76,7 +72,7 @@ export function CampoLocal({
             </select>
           </div>
           <p className="campo-local__nota">
-            {municipio === 'outro' && !manualAtivo
+            {municipio === 'outro'
               ? 'Município fora do catálogo: parte estadual oficial + referência municipal nacional (estimativa).'
               : ' '}
           </p>
@@ -85,7 +81,7 @@ export function CampoLocal({
 
       <div className="campo-local campo-local--manual">
         <label className="campo__rotulo" htmlFor="ibs-manual">
-          Ou informe o IBS
+          Alíquota de IBS (2033)
         </label>
         <div className="campo-valor__moldura">
           <input
@@ -95,21 +91,21 @@ export function CampoLocal({
             inputMode="decimal"
             autoComplete="off"
             placeholder="ex.: 18,5"
-            value={textoIbsManual}
-            onChange={(evento) => aoMudarIbsManual(evento.target.value)}
-            aria-invalid={ibsManualInvalido}
-            aria-describedby={ibsManualInvalido ? 'ibs-manual-erro' : 'ibs-manual-nota'}
+            value={textoIbs}
+            onChange={(evento) => aoMudarIbs(evento.target.value)}
+            aria-invalid={ibsInvalido}
+            aria-describedby={ibsInvalido ? 'ibs-manual-erro' : 'ibs-manual-nota'}
           />
           <span className="campo-valor__prefixo" aria-hidden="true">
             %
           </span>
         </div>
-        <p id={ibsManualInvalido ? 'ibs-manual-erro' : 'ibs-manual-nota'} className="campo-local__nota" aria-live="polite">
-          {ibsManualInvalido
+        <p id={ibsInvalido ? 'ibs-manual-erro' : 'ibs-manual-nota'} className="campo-local__nota" aria-live="polite">
+          {ibsInvalido
             ? 'Não entendi — use algo como 18,5 (entre 0 e 100).'
-            : manualAtivo
-              ? 'Sua alíquota (plena, de 2033); a transição segue o escalonamento oficial. Não é dado oficial deste site.'
-              : 'Sabe a alíquota plena da sua cidade? Informe aqui e ela entra no lugar do local.'}
+            : ibsEditado
+              ? 'Valor informado por você (pleno, 2033) — a transição segue o escalonamento oficial.'
+              : 'IBS pleno da opção selecionada. Pode editar se souber o da sua cidade.'}
         </p>
       </div>
     </div>

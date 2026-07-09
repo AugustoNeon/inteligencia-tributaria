@@ -1,12 +1,14 @@
 import { useMemo, useState } from 'react';
 
 import type { TipoOperacao } from '../../calculo/domain/model/TipoOperacao';
-import { textoParaCentavos, textoParaFracaoPercentual } from '../formato';
+import { fracaoParaTextoPercentual, textoParaCentavos, textoParaFracaoPercentual } from '../formato';
 import {
   ANOS_DO_CRONOGRAMA,
+  IBS_PLENO_REFERENCIA,
   REGIME_PADRAO,
   UFS_LOCAIS,
   ajusteIbsDaSelecao,
+  ibsPlenoDeLocal,
   regimesDe,
   simularTodosOsAnos,
   type SelecaoLocal,
@@ -28,15 +30,15 @@ export function Simulador() {
   const [ano, setAno] = useState(ANO_INICIAL);
   const [siglaUf, setSiglaUf] = useState('');
   const [municipio, setMunicipio] = useState<'capital' | 'outro'>('capital');
-  const [textoIbsManual, setTextoIbsManual] = useState('');
+  // O campo de IBS mostra o valor pleno da localidade escolhida (editável). Começa
+  // na referência nacional. `ibsEditado` marca que o usuário digitou um valor próprio.
+  const [textoIbs, setTextoIbs] = useState(fracaoParaTextoPercentual(IBS_PLENO_REFERENCIA));
+  const [ibsEditado, setIbsEditado] = useState(false);
 
   const valorInvalido = textoParaCentavos(textoValor) === null;
 
-  // A alíquota manual, quando preenchida e válida, tem precedência sobre o local.
-  const manualPreenchido = textoIbsManual.trim() !== '';
-  const fracaoIbsManual = textoParaFracaoPercentual(textoIbsManual);
-  const manualAtivo = fracaoIbsManual !== null;
-  const ibsManualInvalido = manualPreenchido && fracaoIbsManual === null;
+  const fracaoIbs = textoParaFracaoPercentual(textoIbs);
+  const ibsInvalido = ibsEditado && textoIbs.trim() !== '' && fracaoIbs === null;
 
   const regimesDisponiveis = useMemo(() => regimesDe(tipo), [tipo]);
   const regime = useMemo(
@@ -45,10 +47,11 @@ export function Simulador() {
   );
 
   const selecaoLocal: SelecaoLocal = useMemo(() => {
-    if (fracaoIbsManual !== null) return { modo: 'manual', fracaoPlena: fracaoIbsManual };
+    // Valor editado e válido tem precedência; senão vale o local (ou referência).
+    if (ibsEditado && fracaoIbs !== null) return { modo: 'manual', fracaoPlena: fracaoIbs };
     if (siglaUf !== '') return { modo: 'local', siglaUf, municipio };
     return { modo: 'referencia' };
-  }, [fracaoIbsManual, siglaUf, municipio]);
+  }, [ibsEditado, fracaoIbs, siglaUf, municipio]);
 
   const ajusteIbs = useMemo(() => ajusteIbsDaSelecao(selecaoLocal), [selecaoLocal]);
 
@@ -59,17 +62,20 @@ export function Simulador() {
 
   const notaIbs = useMemo(() => {
     if (selecaoLocal.modo === 'manual') {
-      return `IBS pleno de ${textoIbsManual.trim()}% informado por você — não é dado oficial deste site; a transição segue o escalonamento de referência.`;
+      return `IBS pleno de ${textoIbs.trim()}% informado por você — não é dado oficial deste site; a transição segue o escalonamento de referência.`;
     }
     if (selecaoLocal.modo === 'local') {
       const uf = UFS_LOCAIS.find((u) => u.sigla === selecaoLocal.siglaUf);
-      if (uf === undefined || ajusteIbs === undefined) return undefined;
+      if (uf === undefined) return undefined;
+      if (ajusteIbs === undefined) {
+        return `Sem alíquota própria de ${uf.sigla} no banco oficial — usando a referência nacional (é o valor vigente enquanto o ente não fixa alíquota).`;
+      }
       return selecaoLocal.municipio === 'capital' && uf.capital !== undefined
         ? `IBS de ${uf.capital.nome}/${uf.sigla} — dados abertos oficiais (Piloto RTC).`
         : `IBS estimado para municípios de ${uf.sigla} fora do catálogo: parte estadual oficial + referência municipal nacional.`;
     }
     return undefined;
-  }, [selecaoLocal, ajusteIbs, textoIbsManual]);
+  }, [selecaoLocal, ajusteIbs, textoIbs]);
 
   function aoMudarValor(texto: string) {
     setTextoValor(texto);
@@ -85,10 +91,29 @@ export function Simulador() {
     }
   }
 
+  // Ao trocar o local, o campo volta a refletir o IBS pleno da nova opção
+  // (descarta edição manual anterior — o campo mostra o valor da seleção).
+  function preencherComLocal(sigla: string, muni: 'capital' | 'outro') {
+    setTextoIbs(fracaoParaTextoPercentual(ibsPlenoDeLocal(sigla, muni)));
+    setIbsEditado(false);
+  }
+
   function aoMudarUf(sigla: string) {
     setSiglaUf(sigla);
     const uf = UFS_LOCAIS.find((u) => u.sigla === sigla);
-    setMunicipio(uf?.capital !== undefined ? 'capital' : 'outro');
+    const muni: 'capital' | 'outro' = uf?.capital !== undefined ? 'capital' : 'outro';
+    setMunicipio(muni);
+    preencherComLocal(sigla, muni);
+  }
+
+  function aoMudarMunicipio(muni: 'capital' | 'outro') {
+    setMunicipio(muni);
+    preencherComLocal(siglaUf, muni);
+  }
+
+  function aoMudarIbs(texto: string) {
+    setTextoIbs(texto);
+    setIbsEditado(true);
   }
 
   return (
@@ -106,13 +131,13 @@ export function Simulador() {
       <CampoLocal
         siglaUf={siglaUf}
         municipio={municipio}
-        textoIbsManual={textoIbsManual}
-        ibsManualInvalido={ibsManualInvalido}
-        manualAtivo={manualAtivo}
+        textoIbs={textoIbs}
+        ibsInvalido={ibsInvalido}
+        ibsEditado={ibsEditado}
         ufs={UFS_LOCAIS}
         aoMudarUf={aoMudarUf}
-        aoMudarMunicipio={setMunicipio}
-        aoMudarIbsManual={setTextoIbsManual}
+        aoMudarMunicipio={aoMudarMunicipio}
+        aoMudarIbs={aoMudarIbs}
       />
       <Resposta simulacoes={simulacoes} ano={ano} />
       <LinhaDoTempo simulacoes={simulacoes} anoSelecionado={ano} aoSelecionarAno={setAno} />
